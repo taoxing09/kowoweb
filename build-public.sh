@@ -30,3 +30,7 @@ if [[ -n "${KOWO_NDA_ENDPOINT:-}" ]]; then
   printf 'window.KOWO_NDA_ENDPOINT = "%s";\n' "$KOWO_NDA_ENDPOINT" > "$output_dir/assets/nda-config.js"
 fi
 python3 "$source_dir/scripts/compact_public.py" "$output_dir"
+
+# Independent fallback for devices that already cached the old /invite/* association.
+mkdir -p "$output_dir/join"
+cp "$output_dir/invite/index.html" "$output_dir/join/index.html"

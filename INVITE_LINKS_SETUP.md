@@ -1,6 +1,8 @@
-# Liens d’invitation KOWO
+# Invitations KOWO
 
-- iOS Universal Links : configuré pour Team ID `95U49RY6G6` et bundle `fr.yandatech.kowo`.
-- Android App Links : `.well-known/assetlinks.json` contient déjà une empreinte pour `com.kowo.app`. En cas de changement de certificat, vérifier le certificat de signature de l’application distribuée par Google Play avant de l’actualiser.
-- URL de partage : `https://getkowo.com/invite/?code=KOWO-XXXX-0000`.
-- Les URL `/invite/CODE` sont redirigées par `404.html` sur GitHub Pages.
+- Format mobile recommandé pour les nouveaux partages : `https://getkowo.com/invite/CODE`. Expo Router utilise `app/invite/[code].tsx`.
+- Les anciens liens `/invite/?code=CODE` passent par la page web sur iOS après actualisation de l’association Apple. Le bouton déclenche `kowo://invite/CODE` sur action explicite.
+- Si l’app intercepte encore l’ancien lien, partager `https://getkowo.com/join/?code=CODE`. Cette page est générée depuis la même source, hors du préfixe associé. Garder les codes réels hors des journaux de test.
+- Sans application installée, GitHub Pages sert 404.html pour /invite/CODE. Le script transfère le code à /join/. Le téléchargement et la copie manuelle y restent disponibles.
+- Conserver les deux fichiers Apple identiques. Ne pas modifier le certificat Android sans vérifier la signature Play.
+- L’application doit aussi accepter /invite?code=CODE et /invite/?code=CODE directement, notamment sur Android. Vérifier l’ouverture à froid, à chaud et après authentification sur appareils physiques avant publication mobile.

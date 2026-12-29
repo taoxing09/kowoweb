@@ -42,3 +42,21 @@ for item in entries:
   q=root/urlsplit(alt).path.lstrip('/');q=q/'index.html' if q.is_dir() else q
   assert pages[q].alts==d.alts, f'Nonreciprocal language link on {item}'
 print(f'Validated {len(pages)} HTML pages, {len(entries)} sitemap URLs, internal links and private-file exclusion.')
+
+# Universal Links must not send a query-only URL to a path-only native screen.
+aasa=(root/'.well-known/apple-app-site-association').read_bytes()
+assert aasa==(root/'apple-app-site-association').read_bytes()
+components=json.loads(aasa)['applinks']['details'][0]['components']
+from fnmatch import fnmatchcase
+def routes_to_app(path):
+    for rule in components:
+        if fnmatchcase(path,rule['/']):
+            return not rule.get('exclude',False)
+    return False
+assert routes_to_app('/invite/KOWO-TEST-0000')
+assert not any(map(routes_to_app,['/invite/','/invite','/invite/index.html','/join/','/']))
+bridge=(root/'invite/index.html').read_text()
+assert bridge==(root/'join/index.html').read_text()
+assert "'kowo://invite/' + encodeURIComponent(code)" in bridge and 'kowo://invite/?' not in bridge
+assert "location.replace('/join/?code='" in (root/'404.html').read_text()
+print('Invitation links, fallback and Apple association checked')

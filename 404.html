@@ -5,6 +5,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Page introuvable — KOWO</title>
@@ -14,9 +15,9 @@
     if (invitation) {
       try {
         const code = decodeURIComponent(invitation[1]);
-        location.replace('/invite/?code=' + encodeURIComponent(code));
+        location.replace('/join/?code=' + encodeURIComponent(code));
       } catch {
-        location.replace('/invite/');
+        location.replace('/join/');
       }
     }
   </script>
