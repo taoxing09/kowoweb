@@ -267,7 +267,7 @@
     });
   });
 
-  const filenames={'compliance-pack':'KOWO-Compliance.pdf','payment-infrastructure':'KOWO-Payment.pptx','partnership-brief':'KOWO-Partnership.pptx'};
+  const filenames={'compliance-pack':'KOWO-Compliance.pdf','payment-infrastructure':'KOWO-Payment.pdf','partnership-brief':'KOWO-Partnership.pdf'};
   documentLink.addEventListener('click',event=>{event.preventDefault();if(active)download(active,'document',filenames[active.resource]);});
   copyLink.addEventListener('click',event=>{event.preventDefault();if(active)download(active,'copy','KOWO-NDA-signature.pdf');});
   pending.querySelector('[data-nda-pending-copy]').addEventListener('click',()=>{if(active)download(active,'copy','KOWO-NDA-signature.pdf');});

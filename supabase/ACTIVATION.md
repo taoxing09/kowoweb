@@ -1,13 +1,13 @@
 # Activer les NDA KOWO sur l’infrastructure actuelle
 
-Le site demeure sur GitHub Pages et le domaine reste chez IONOS. La fonction KOWO utilise le projet Supabase existant, ses tables PostgreSQL et un nouveau bucket privé. Le backend mobile Render ne reçoit aucun changement. Les messages sont expédiés via la boîte IONOS `contact@getkowo.com` (SMTP SSL/TLS, port 465). Aucun abonnement supplémentaire n’est prévu tant que le projet respecte ses quotas et que ce port est disponible. L’activation dépend d’un test de connexion et d’envoi réel depuis la fonction hébergée.
+Le site demeure sur GitHub Pages et le domaine reste chez IONOS. La fonction KOWO utilise le projet Supabase distinct kowo-web, ses tables PostgreSQL et un bucket privé. Le backend mobile Render ne reçoit aucun changement. Les messages sont expédiés via la boîte IONOS `contact@getkowo.com` (SMTP SSL/TLS, port 465). Aucun abonnement supplémentaire n’est prévu tant que le projet respecte ses quotas et que ce port est disponible. L’activation dépend d’un test de connexion et d’envoi réel depuis la fonction hébergée.
 
 ## 1. Accès nécessaires
 
 - Dépôt GitHub qui publie `getkowo.com`, avec autorisation d’écriture et configuration GitHub Pages.
-- Projet Supabase existant de KOWO, avec accès à l’éditeur SQL, Storage, Edge Functions, Secrets et Cron/Vault. Ne créer aucun nouveau projet payant.
+- Projet Supabase distinct kowo-web (pidgqmtpcapltqyogzvc), avec accès à l’éditeur SQL, Storage, Edge Functions, Secrets et Cron/Vault. Ne créer aucun nouveau projet payant ni modifier le projet mobile.
 - Boîte IONOS `contact@getkowo.com`. Le propriétaire saisit le mot de passe SMTP directement dans les secrets Supabase et vérifie la réception des tests. Aucune clé secrète dans le code ou le dépôt GitHub.
-- Deux accords définitifs PDF pré-signés par le représentant habilité de la partie divulgatrice, FR et EN. Vérifier l’entité juridique contractante (YandaTech ou KOWO SARL selon les documents et responsabilités). Utiliser des PDF statiques sans scripts, formulaires interactifs ni contenus actifs.
+- Des accords définitifs PDF pré-signés par le représentant habilité de la partie divulgatrice, FR et EN pour chaque dossier. Sélectionner l’entité juridique contractante (YandaTech, KOWO SARL ou les deux si nécessaire), sans modifier l’identité de l’éditeur du site. Utiliser des PDF statiques sans scripts, formulaires interactifs ni contenus actifs.
 - Les trois dossiers définitifs prévus pour la publication contrôlée.
 
 ## 2. Déploiement Supabase
@@ -16,17 +16,17 @@ Avant toute migration, consulter la région, les quotas et l’état du projet. 
 
 Appliquer `migrations/20261229000100_kowo_nda.sql` via l’éditeur SQL (une seule fois, en transaction) ou le CLI après inspection des migrations existantes. Dans un dépôt Supabase déjà existant, ajouter cette migration et la fonction au dépôt existant et fusionner la section de configuration, en conservant toutes les autres migrations/fonctions.
 
-Dans Storage > kowo-nda-private, conserver le bucket privé. Organiser les cinq fichiers dont le nom est l’empreinte SHA-256 exacte minuscule de leur contenu, sans extension :
+Dans Storage > kowo-nda-private, conserver le bucket privé. Organiser les PDF validés dont le nom est l’empreinte SHA-256 exacte minuscule de leur contenu, sans extension :
 
 | Chemin | Fichier |
 |---|---|
-| `agreements/fr/<sha256>` | NDA FR pré-signée |
-| `agreements/en/<sha256>` | NDA EN pré-signée |
+| `agreements/fr/<sha256>` | NDA FR pré-signée (une ou plusieurs versions) |
+| `agreements/en/<sha256>` | NDA EN pré-signée (une ou plusieurs versions) |
 | `resources/compliance-pack/<sha256>` | Dossier conformité PDF |
-| `resources/payment-infrastructure/<sha256>` | Dossier infrastructure PPTX |
-| `resources/partnership-brief/<sha256>` | Dossier partenariat PPTX |
+| `resources/payment-infrastructure/<sha256>` | Dossier infrastructure PDF |
+| `resources/partnership-brief/<sha256>` | Dossier partenariat PDF |
 
-Le dépôt public ne contient aucun de ces fichiers. Conserver les versions déjà référencées dans des demandes ou des accords signés. Pour préparer les noms et la valeur JSON du secret manifeste, utiliser `python3 supabase/prepare-inputs.py` avec les cinq chemins, dans cet ordre, et `--output /chemin/prive/kowo-nda-inputs`. Il produit les copies organisées dans un dossier privé hors du code de publication et imprime le manifeste contenant les empreintes des documents.
+Le dépôt public ne contient aucun de ces fichiers. Conserver les versions déjà référencées dans des demandes ou des accords signés. Pour préparer les noms et la valeur JSON du secret manifeste, utiliser `python3 supabase/prepare-inputs.py` avec les options `--<resource>-nda-fr`, `--<resource>-nda-en`, `--<resource>` pour chaque identifiant de dossier (voir `--help`), et `--output /chemin/prive/kowo-nda-inputs`. Il produit les copies organisées dans un dossier privé hors du code de publication et imprime le manifeste contenant les empreintes des documents.
 
 Dans Edge Functions > Secrets, définir :
 

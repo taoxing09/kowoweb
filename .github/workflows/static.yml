@@ -37,6 +37,10 @@ jobs:
         env:
           KOWO_NDA_ENDPOINT: ${{ vars.KOWO_NDA_ENDPOINT }}
         run: bash build-public.sh
+      - name: Verify public build
+        run: |
+          python3 scripts/check_public.py _site
+          node --test supabase/functions/kowo-nda/core.test.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

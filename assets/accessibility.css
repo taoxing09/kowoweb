@@ -1,0 +1,9 @@
+/* Visible only for keyboard navigation; preserves the existing design at rest. */
+.kowo-skip{position:fixed;left:1rem;top:1rem;z-index:10000;transform:translateY(-200%);background:#fff;color:#0e3d2c;padding:.8rem 1rem;border:2px solid #0e3d2c;border-radius:.5rem;font:600 1rem Jost,system-ui,sans-serif}
+.kowo-skip:focus{transform:translateY(0)}
+:where(a,button,summary,input,textarea,select):focus-visible{outline:3px solid #bd8a14;outline-offset:3px}
+#main-content:focus{outline:none}
+.kowo-faq{display:grid;gap:12px;max-width:880px}
+.kowo-faq details{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:0 20px}
+.kowo-faq summary{font-weight:600;cursor:pointer;padding:18px 0;color:var(--green)}
+.kowo-faq details p{padding:0 0 18px;line-height:1.65;color:var(--muted)}

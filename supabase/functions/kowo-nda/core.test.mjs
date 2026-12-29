@@ -8,7 +8,7 @@ const H=s=>createHash('sha256').update(s).digest('hex');
 function fixture(){
   const messages=[],outbox=[],rows=[];
   const enqueue=(r,kind,message)=>{outbox.push({id:`mail-${outbox.length}`,kind,request_id:r.id,recipient:message.to??(kind==='signature'?'contact@getkowo.com':r.email),subject:message.subject,body:message.body,state:'pending',attempts:0});};
-  const handler=makeHandler({config:{origin,secret,jobsSecret,enabled:true,manifest:{agreements:{fr:H(source),en:H(source)},resources:{'compliance-pack':H(resource),'payment-infrastructure':H(resource),'partnership-brief':H(resource)}}},
+  const handler=makeHandler({config:{origin,secret,jobsSecret,enabled:true,manifest:{agreements:Object.fromEntries(['compliance-pack','payment-infrastructure','partnership-brief'].map(id=>[id,{fr:H(source),en:H(source)}])),resources:{'compliance-pack':H(resource),'payment-infrastructure':H(resource),'partnership-brief':H(resource)}}},
     storage:async(path)=>path.startsWith('agreements/')?source:resource,
     makeCopy:async(pdf,evidence)=>{assert(evidence.signed_at);return pdf;},
     mail:async(m)=>messages.push({...m}),
