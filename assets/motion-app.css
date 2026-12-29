@@ -149,3 +149,17 @@
 @media(max-width:850px){
  .v4 .mx-hero .mx-stage .mx-light{-webkit-mask-image:none;mask-image:none}
 }
+@media(max-width:850px){
+ .v4 .mx-hero .mx-stage .mx-light{inset:-5% 0 10%;background-size:144% auto}
+ .v4 .mx-stage .mx-controls{align-items:center}
+ .v4 .mx-stage .mx-controls button{min-height:44px;font-size:13px}
+ .v4 .mx-stage .mx-controls button.mx-toggle{align-self:center;justify-self:center}
+ .v4 #walkthrough.mx-hero .mx-slide:not([hidden]) .mx-cards>*{animation-delay:0s;animation-duration:.25s}
+ .v4 .mx-slide:not([hidden]) .mx-top strong,.v4 .mx-slide .mx-row{animation-duration:.25s}
+ .v4 #walkthrough h1{overflow-wrap:break-word}
+}
+@media(max-width:470px){
+ .v4 #walkthrough .vactions .vlink{flex-basis:100%}
+ .v4 #walkthrough .vactions{margin-top:18px}
+}
+@media(max-width:360px){.v4 .mx-stage .mx-controls button{font-size:12px;padding:4px}}

@@ -177,3 +177,19 @@
 .v4 #usages .case-nav[hidden]+.vgrid article:not(:last-child) :is(small,a,p){color:#124332}
 .case-nav[hidden]+.vgrid article:after{display:none}
 .case-nav+.vgrid article:after{-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
+@media(max-width:660px){
+ .v4 .routes{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v4 .routes a{min-height:46px;line-height:1.2}
+ .v4 .routes a:last-child{border-top:1px solid #16463020;border-radius:0}
+ .v4 #investors .vactions{gap:10px}
+ .v4 #investors .vlink{min-height:46px}
+}
+@media(max-width:359px){.v4 .routes{grid-template-columns:1fr}}
+/* Keep controls and subsequent content still, independently of story length. */
+.v4 #usages .case-nav:not([hidden])+.vgrid{display:grid;grid-template-columns:minmax(0,1fr)}
+.v4 #usages .case-nav:not([hidden])+.vgrid article{grid-area:1/1}
+.v4 #usages .case-nav:not([hidden])+.vgrid article[hidden]{
+ display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;pointer-events:none;
+ padding:clamp(26px,4vw,58px);min-height:340px
+}
+.v4 #usages .case-nav+.vgrid article[hidden] *{animation:none}

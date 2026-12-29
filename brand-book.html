@@ -12,6 +12,8 @@
 /* KOWO V4.1 — Mobile hamburger menu */
 .hamburger{display:none;width:44px;height:44px;border:1px solid rgba(18,59,43,.12);border-radius:15px;background:rgba(255,255,255,.72);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;color:var(--green);box-shadow:0 10px 28px rgba(9,34,24,.08);flex:0 0 auto}.hamburger span{width:18px;height:2px;border-radius:99px;background:var(--green);display:block;transition:.22s}.mobile-panel{position:fixed;inset:0;z-index:200;background:rgba(7,21,15,.56);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .24s ease;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);overflow-y:auto;-webkit-overflow-scrolling:touch}.mobile-panel-card{background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(246,241,231,.96));border:1px solid rgba(255,255,255,.56);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.28);padding:16px;transform:translateY(-8px) scale(.98);transition:transform .24s ease;max-width:520px;margin:0 auto;max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}.mobile-panel-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 2px 14px;border-bottom:1px solid rgba(15,23,18,.10);position:sticky;top:0;background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(255,253,248,.92));z-index:2}.mobile-close{width:42px;height:42px;border:none;border-radius:14px;background:rgba(18,59,43,.08);color:var(--green);font-size:28px;line-height:1;cursor:pointer;font-family:Jost,system-ui,sans-serif;flex:0 0 auto}.mobile-panel-links{display:grid;gap:8px;padding:14px 0 4px}.mobile-panel-links a{text-decoration:none;color:#0E1712;font-size:18px;font-weight:650;padding:14px;border-radius:16px;background:rgba(255,255,255,.56);border:1px solid rgba(15,23,18,.06);display:flex;align-items:center;justify-content:space-between}.mobile-panel-links a:after{content:'›';color:var(--gold);font-size:22px}.mobile-panel-links .mobile-download{background:var(--green);color:white;justify-content:center}.mobile-panel-links .mobile-download:after{display:none}body.menu-open{overflow:hidden}body.menu-open .mobile-panel{opacity:1;pointer-events:auto}body.menu-open .mobile-panel-card{transform:translateY(0) scale(1)}body.menu-open .hamburger span:nth-child(1){transform:translateY(7px) rotate(45deg)}body.menu-open .hamburger span:nth-child(2){opacity:0}body.menu-open .hamburger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}@media(max-width:900px){.hamburger{display:flex}.nav{z-index:210}.nav-inner>a:not(.brand){display:none}.mobile-panel{display:block}.nav-inner{width:min(1120px,calc(100% - 32px));height:72px}.brand img{width:42px;height:42px}.hero h1{font-size:clamp(42px,13vw,72px);letter-spacing:-2.5px}.hero p{font-size:18px}}@media(min-width:901px){.mobile-panel{display:none!important}}
 </style>
+<link rel="preload" href="/assets/jost-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/jost-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/site-shell.css">  <meta name="description" content="Découvrez la marque KOWO : identité visuelle, couleurs, typographie et principes de communication pour la finance communautaire.">
   <link rel="canonical" href="https://getkowo.com/brand-book.html">
   <meta property="og:type" content="website">
@@ -27,9 +29,9 @@
   <meta name="twitter:description" content="Découvrez la marque KOWO : identité visuelle, couleurs, typographie et principes de communication pour la finance communautaire.">
   <meta name="twitter:image" content="https://getkowo.com/assets/kowo-logo-official.jpeg">
   <meta name="twitter:image:alt" content="Logo KOWO">
-<link rel="preload" href="/assets/jost-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/premium.css?v=10">
-</head>
+
+<link rel="stylesheet" href="/assets/premium.css?v=11">
+<script src="/assets/premium.js?v=11" defer></script></head>
 <body class="kw-editorial">
 <header class="kw-header">
 <nav class="kw-nav" aria-label="Navigation principale">
@@ -52,6 +54,6 @@
 <div class="kw-footer-apps"><span>Disponible sur</span><a href="https://play.google.com/store/apps/details?id=com.kowo.app">Google Play <span aria-hidden="true"><svg class="kw-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a href="https://apps.apple.com/fr/app/kowo/id6777103160">App Store <span aria-hidden="true"><svg class="kw-symbol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
 <div class="kw-footer-bottom"><span>© 2026 KOWO · Un produit de YandaTech</span><span>KOWO n’est ni une banque ni un prestataire de services de paiement.</span></div>
 </div></footer>
-<script src="/assets/premium.js?v=9" defer></script>
+
 </body>
 </html>

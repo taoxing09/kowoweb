@@ -6,6 +6,23 @@
   const close = (restore = false) => {menu.hidden = true; button.setAttribute('aria-expanded', 'false'); if (restore) button.focus();};
   button.addEventListener('click', () => {if (!menu.hidden) close(); else {menu.hidden = false; button.setAttribute('aria-expanded', 'true');}});
   menu.addEventListener('click', e => {if(e.target.closest('a')) close();});
+  // Keep the browser's own navigation and back/forward cache. No click interception.
+  let timer;
+  function reset(){
+    clearTimeout(timer);
+    document.documentElement.classList.remove('kw-leaving');
+  }
+  window.addEventListener('pageshow',reset);
+  window.addEventListener('pagehide',reset);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a || e.defaultPrevented || e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+       a.target || a.hasAttribute('download') || a.origin!==location.origin || a.pathname===location.pathname ||
+       !matchMedia('(max-width:960px)').matches)return;
+    reset();
+    document.documentElement.classList.add('kw-leaving');
+    timer=setTimeout(reset,4000);
+  });
   document.addEventListener('keydown', e => {if(e.key === 'Escape' && !menu.hidden) close(true);});
   document.addEventListener('click', e => {if(!menu.hidden && !e.target.closest('.kw-header')) close();});
   matchMedia('(min-width: 961px)').addEventListener('change', e => {if(e.matches) close();});
@@ -17,6 +34,7 @@
  document.querySelectorAll('[data-reveal]').forEach(n=>io.observe(n));
  }
  // Keep native navigation and history. No prefetch of private or token-bearing routes.
+ if(!document.createElement('link').relList.supports?.('prefetch'))return;
  const net=navigator.connection;
  if(net?.saveData||/^(slow-2g|2g|3g)$/.test(net?.effectiveType)||location.search||location.hash.includes('=')||document.querySelector('[data-nda-dialog]'))return;
  const warmed=new Set([location.pathname]);
@@ -24,7 +42,7 @@
  function prime(a){
   if(!a||a.origin!==location.origin||a.search||a.hash.includes('=')||a.hasAttribute('download')||warmed.size>3||warmed.has(a.pathname)||!allowed.test(a.pathname))return;
   const hint=document.createElement('link');
-  if(!hint.relList.supports?.('prefetch'))return;
+
   warmed.add(a.pathname);
   hint.rel='prefetch';hint.href=a.pathname;hint.referrerPolicy='no-referrer';document.head.append(hint);
  }

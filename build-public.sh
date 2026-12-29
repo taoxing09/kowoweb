@@ -29,3 +29,4 @@ if [[ -n "${KOWO_NDA_ENDPOINT:-}" ]]; then
   fi
   printf 'window.KOWO_NDA_ENDPOINT = "%s";\n' "$KOWO_NDA_ENDPOINT" > "$output_dir/assets/nda-config.js"
 fi
+python3 "$source_dir/scripts/compact_public.py" "$output_dir"

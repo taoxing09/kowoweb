@@ -33,7 +33,7 @@ for name in pages:
 print('Pitch links, structured data and mobile views checked')
 for path in pages:
     s=(r/path).read_text()
-    assert '/assets/premium.css?v=10' in s and '/assets/premium.js?v=9' in s,path
+    assert '/assets/premium.css?v=11' in s and '/assets/premium.js?v=11' in s,path
     if 'class="v4"' in s:
         assert s.count('class="vmodule"')==6 and 'KOWO Bridge' in s and 'KOWO Partners' in s,path
     if 'class="routes"' in s:
@@ -48,3 +48,10 @@ for name in ('index.html','en/index.html','produit.html','en/product.html'):
 for name in ('index.html','en/index.html','pitch/kowo-pitch-deck.html','en/pitch.html'):
     assert not re.search('née au Bénin|born in Benin',(r/name).read_text(),re.I),name
 assert (r/'assets/weave.svg').is_file()
+# The production build must preserve the order of the client-side NDA scripts.
+for name in ('ressources.html','en/resources.html'):
+    text=(r/name).read_text()
+    assert text.index('</dialog>') < text.index('window.KOWO_NDA_ENDPOINT =') < text.index('window.KowoNdaApi={request}') < text.index("request('availability')"),name
+for name in ('partenaires.html','en/partners.html','pitch/kowo-pitch-deck.html','en/pitch.html'):
+    text=(r/name).read_text()
+    assert ('showSlide(' if 'pitch' in name else 'form.hidden=false') in text,name
