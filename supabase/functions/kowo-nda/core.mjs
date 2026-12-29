@@ -4,8 +4,8 @@ import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from 
 const CONTACT = 'contact@getkowo.com';
 const RESOURCES = {
   'compliance-pack': ['Dossier conformité', 'Compliance Pack', 'application/pdf', 'KOWO-Compliance.pdf'],
-  'payment-infrastructure': ['Infrastructure de paiement', 'Payment Infrastructure', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'KOWO-Payment.pptx'],
-  'partnership-brief': ['Dossier de partenariat', 'Partnership Brief', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'KOWO-Partnership.pptx'],
+  'payment-infrastructure': ['Infrastructure de paiement', 'Payment Infrastructure', 'application/pdf', 'KOWO-Payment.pdf'],
+  'partnership-brief': ['Dossier de partenariat', 'Partnership Brief', 'application/pdf', 'KOWO-Partnership.pdf'],
 };
 const CONSENT = {
   fr: 'J’ai lu cet accord de confidentialité et je consens à le signer électroniquement.',
@@ -15,7 +15,7 @@ const token = () => randomBytes(32).toString('base64url');
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const validToken = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);
 const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
-const validManifest = m => ['fr','en'].every(id=>validHash(m?.agreements?.[id])) && Object.keys(RESOURCES).every(id=>validHash(m?.resources?.[id]));
+const validManifest = m => Object.keys(RESOURCES).every(id=>validHash(m?.resources?.[id]) && ['fr','en'].every(lang=>validHash(m?.agreements?.[id]?.[lang])));
 const label = (r) => RESOURCES[r.resource][r.language === 'fr' ? 0 : 1];
 const fail = (code, status = 400) => Object.assign(new Error(code), { code, status });
 const equal = (a,b) => typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -57,8 +57,8 @@ export function makeHandler({config, db, storage, mail, makeCopy}) {
     if (!bytes || bytes.byteLength>20*1024*1024 || hash(bytes)!==path.split('/')[2]) throw fail('service_unavailable',503);
     return bytes;
   }
-  function pathFor(kind,id) {
-    const value = config.manifest?.[kind]?.[id];
+  function pathFor(kind,id,resource) {
+    const value = kind==='agreements' ? config.manifest?.agreements?.[resource]?.[id] : config.manifest?.resources?.[id];
     if (!validHash(value)) throw fail('service_unavailable',503);
     return `${kind}/${id}/${value}`;
   }
@@ -124,7 +124,7 @@ export function makeHandler({config, db, storage, mail, makeCopy}) {
       if(!config.enabled || config.secret.length<32 || config.jobsSecret.length<32 || !validManifest(config.manifest)) throw fail('service_unavailable',503);
       if(body.action==='start') {
         const info=details(body);
-        const agreement_path=pathFor('agreements',info.language), resource_path=pathFor('resources',info.resource);
+        const agreement_path=pathFor('agreements',info.language,info.resource), resource_path=pathFor('resources',info.resource);
         const sessionId=token(), code=String(randomInt(100000,1000000));
         let source=(request.headers.get('x-forwarded-for')??'unknown').split(',').at(-1).trim();
         const r=await rpc('start',{...info,agreement_path,resource_path,consent_text:CONSENT[info.language],session_hash:hash(sessionId),source_hash:hmac(source),otp_hash:hmac(`${sessionId}:${code}`),message:{to:info.email,subject:'KOWO — '+(info.language==='en'?'verification code':'code de vérification'),body:info.language==='en'?`Your KOWO code: ${code}. Valid for 10 minutes.`:`Votre code KOWO : ${code}. Valable 10 minutes.`}});

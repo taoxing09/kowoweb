@@ -14,7 +14,7 @@ fi
 cd "$source_dir"
 mkdir -p "$output_dir/.well-known"
 cp .well-known/apple-app-site-association .well-known/assetlinks.json "$output_dir/.well-known/"
-cp CNAME apple-app-site-association favicon.ico "$output_dir/"
+cp CNAME apple-app-site-association favicon.ico robots.txt sitemap.xml "$output_dir/"
 touch "$output_dir/.nojekyll"
 find . -maxdepth 1 -type f -name '*.html' -exec cp -t "$output_dir/" {} +
 find assets design-system docs en invite legal partners pitch platform resources trust trust-center \

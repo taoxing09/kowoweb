@@ -21,7 +21,7 @@ Si le dépôt est public, les anciens commits ou copies peuvent encore contenir 
 
 ## Demandes d’accès
 
-Le pitch HTML public et le Brand Book restent accessibles. La fonction NDA utilise le projet Supabase existant et la messagerie IONOS. La validation manuelle précède l’envoi du lien. Le [guide d’activation](supabase/ACTIVATION.md) décrit la migration, les fichiers privés, la configuration, les tests de mail et la mise en ligne.
+Le pitch HTML public et le Brand Book restent accessibles. La fonction NDA utilise le projet web Supabase distinct kowo-web et la messagerie IONOS. La validation manuelle précède l’envoi du lien. Le [guide d’activation](supabase/ACTIVATION.md) décrit la migration, les fichiers privés, la configuration, les tests de mail et la mise en ligne.
 
 ## Cohérence produit
 
