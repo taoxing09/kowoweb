@@ -1,83 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="KOWO — Pitch deck stratégique · Infrastructure de confiance pour la finance communautaire et l'accès à des services partenaires." />
-  <title>KOWO — Strategic Pitch Deck</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root{
-      --green:#123B2B;--green2:#1C563E;--deep:#07150F;--mint:#8DFFD3;--gold:#FFC323;--gold2:#B8860B;
-      --cream:#F6F1E7;--paper:#FFFDF8;--ink:#0E1712;--muted:#6A756E;--line:rgba(14,23,18,.10);
-      --shadow:0 42px 120px rgba(0,0,0,.34);--radius:34px;--max:1120px;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Jost,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 80% 0%,rgba(141,255,211,.12),transparent 35%),linear-gradient(135deg,#07150F,#123B2B 52%,#1C563E);color:var(--ink);min-height:100vh;overflow:hidden}.deck-shell{height:100vh;display:grid;place-items:center;padding:34px 24px 86px}.slide{width:min(var(--max),94vw);height:min(680px,82vh);background:var(--paper);border:1px solid rgba(255,255,255,.26);box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;display:none;position:relative}.slide.active{display:block}.slide:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,59,43,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(18,59,43,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}.slide-inner{position:relative;z-index:1;height:100%;padding:54px;display:flex;flex-direction:column}.dark{background:linear-gradient(135deg,#07150F,#123B2B 58%,#1C563E);color:white}.dark:before{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}.dark .muted,.dark p{color:rgba(255,255,255,.68)}.dark .eyebrow{color:var(--mint);background:rgba(141,255,211,.10);border-color:rgba(141,255,211,.22)}.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:28px}.logo-img{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:0 16px 34px rgba(0,0,0,.14)}.wordmark{font-weight:800;letter-spacing:3px;color:inherit}.wordmark span{color:var(--gold)}.deck-kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.50);font-weight:700}.eyebrow{display:inline-flex;align-items:center;gap:8px;width:max-content;border:1px solid rgba(18,59,43,.12);background:#EAF8F0;color:var(--green);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;margin-bottom:20px}h1{font-size:clamp(52px,7.2vw,92px);line-height:.95;letter-spacing:-4px;margin:0 0 24px;font-weight:800}h1 em,h2 em{font-style:normal;color:var(--mint)}h2{font-size:clamp(38px,5.4vw,66px);line-height:1.02;letter-spacing:-3px;font-weight:800;margin-bottom:18px}.light h2 em{color:var(--green2)}h3{font-size:24px;letter-spacing:-.8px;margin-bottom:8px}p{font-size:18px;color:var(--muted);line-height:1.65;max-width:820px}.muted{color:var(--muted)}.cover{justify-content:space-between}.cover-title{max-width:840px}.cover h1{font-size:clamp(50px,7.5vw,98px)}.cover-footer{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}.contact-line{font-size:14px;color:rgba(255,255,255,.62)}.pill-list{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;height:100%}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 50px rgba(18,59,43,.06)}.dark .card{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.13);box-shadow:none;color:white}.card .icon{width:48px;height:48px;border-radius:16px;background:#EAF8F0;display:grid;place-items:center;font-size:24px;margin-bottom:16px}.dark .card .icon{background:rgba(141,255,211,.12)}.card p{font-size:15px}.number{font-size:52px;line-height:1;font-weight:800;letter-spacing:-2px;color:var(--green)}.dark .number{color:var(--mint)}.subnum{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:800;color:var(--muted)}.dark .subnum{color:rgba(255,255,255,.48)}.problem-stack{display:grid;gap:12px}.problem-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}.problem-item b{font-size:15px}.dot{width:28px;height:28px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-size:13px;flex:0 0 auto}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}.flow-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:20px;text-align:center;min-height:138px;display:grid;place-items:center}.flow-card b{color:var(--mint);display:block;text-transform:uppercase;font-size:12px;letter-spacing:1px}.flow-card span{color:rgba(255,255,255,.68);font-size:14px}.big-note{margin-top:22px;border:1px solid rgba(141,255,211,.22);background:rgba(141,255,211,.10);border-radius:22px;padding:20px;text-align:center;color:rgba(255,255,255,.82);font-size:18px;font-weight:700}.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}.tl{border-radius:22px;padding:20px;background:#fff;border:1px solid var(--line);position:relative;min-height:150px}.tl b{color:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:1px}.tl p{font-size:14px;margin-top:8px}.market-map{height:360px;border-radius:32px;background:radial-gradient(circle at 50% 50%,rgba(141,255,211,.25),transparent 18%),linear-gradient(135deg,#092116,#1C563E);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12)}.market-map:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px);background-size:22px 22px;opacity:.35}.pin{position:absolute;background:var(--mint);color:#092116;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;box-shadow:0 14px 30px rgba(0,0,0,.24)}.pin.p1{left:48%;top:52%}.pin.p2{left:43%;top:26%}.pin.p3{left:28%;top:18%}.pin.p4{left:18%;top:34%}.pin.p5{right:18%;top:30%}.pin.p6{right:25%;bottom:22%}.business{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}.pricing{display:grid;gap:12px}.price-row{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.price-row strong{font-size:28px;color:var(--green)}.brand-system{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.swatches{display:flex;gap:10px}.swatch{height:90px;flex:1;border-radius:20px;border:1px solid rgba(255,255,255,.16)}.s-green{background:var(--green)}.s-mint{background:var(--mint)}.s-gold{background:var(--gold)}.s-cream{background:var(--cream)}.font-sample{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}.font-sample strong{font-size:42px;letter-spacing:-2px;display:block}.founder{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}.founder-card{background:linear-gradient(135deg,#092116,#123B2B);color:white;border-radius:34px;padding:34px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}.avatar{width:96px;height:96px;border-radius:50%;background:rgba(141,255,211,.12);border:1px solid rgba(141,255,211,.24);display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--mint)}.tag-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tag{border-radius:999px;padding:7px 11px;background:#EAF8F0;color:var(--green);font-size:12px;font-weight:800}.dark .tag{background:rgba(255,255,255,.10);color:var(--mint);border:1px solid rgba(141,255,211,.18)}.footer-mark{position:absolute;bottom:28px;left:54px;font-size:12px;color:rgba(14,23,18,.34);font-weight:700}.dark .footer-mark{color:rgba(255,255,255,.34)}.slide-no{position:absolute;right:34px;bottom:28px;font-size:12px;color:rgba(14,23,18,.32);font-weight:800}.dark .slide-no{color:rgba(255,255,255,.35)}.nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);border-radius:999px;padding:10px 14px;display:flex;gap:14px;align-items:center;color:white}.nav button{background:none;border:0;color:white;font-size:24px;cursor:pointer;width:34px;height:34px;border-radius:50%}.nav button:hover{background:rgba(255,255,255,.12)}.counter{font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.68);min-width:68px;text-align:center}.top-actions{position:fixed;right:22px;top:18px;z-index:20;display:flex;gap:10px}.top-actions a{color:white;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;backdrop-filter:blur(14px)}
-    @media(max-width:900px){body{overflow:auto}.deck-shell{height:auto;display:block;padding:18px 14px 84px}.slide{height:auto;min-height:calc(100vh - 116px);width:100%;border-radius:26px}.slide-inner{padding:30px}.grid-2,.business,.brand-system,.founder{grid-template-columns:1fr}.grid-3,.grid-4,.timeline,.flow{grid-template-columns:1fr}.cover-footer{grid-template-columns:1fr}.market-map{height:280px}h1{font-size:46px;letter-spacing:-2px}h2{font-size:38px;letter-spacing:-1.5px}.nav{bottom:12px}.top-actions{display:none}.slide-no,.footer-mark{display:none}}
-    @media print{body{background:white;overflow:auto}.deck-shell{display:block;height:auto;padding:0}.slide{display:block!important;break-after:page;width:100%;height:100vh;box-shadow:none;border-radius:0}.nav,.top-actions{display:none}}
-  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Présentation publique de KOWO : vision, cycles communautaires privés, état du produit et perspectives de partenariat.">
+  <title>Présentation publique — KOWO</title>
+  <link rel="canonical" href="https://getkowo.com/pitch/kowo-pitch-deck.html">
+  <link rel="alternate" hreflang="fr" href="https://getkowo.com/pitch/kowo-pitch-deck.html">
+  <link rel="alternate" hreflang="en" href="https://getkowo.com/en/pitch.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pitch.css">
 </head>
 <body>
-  <div class="top-actions"><a href="/">Site KOWO</a><a href="/legal/conformite.html">Conformité</a><a href="mailto:faycol.salami@getkowo.com">Contact</a></div>
-  <main class="deck-shell" id="deck">
-
-    <section class="slide dark active">
-      <div class="slide-inner cover">
-        <div>
-          <div class="brand-row"><img src="../assets/kowo-logo-official.jpeg" class="logo-img" alt="Logo KOWO"><div><div class="wordmark">KO<span>WO</span></div><div class="deck-kicker">Confidential strategic presentation</div></div></div>
-          <div class="cover-title"><h1>Building the trusted infrastructure for <em>community finance</em>.</h1><p>KOWO aide toutes les communautés à organiser leur argent ensemble, suivre leurs contributions et construire des projets dans un cadre transparent.</p></div>
+  <div class="deck-frame">
+    <header class="deck-header">
+      <a class="deck-brand" href="/"><img src="/assets/kowo-logo-icon.jpg" alt="">KOWO</a>
+      <nav class="deck-links" aria-label="Site KOWO">
+        <a href="/ressources.html">Ressources</a>
+        <a href="/confiance.html">Confiance</a>
+        <a href="/partenaires.html">Partenaires</a>
+        <a href="/en/pitch.html" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <nav class="deck-nav" aria-label="Parcours de la présentation" hidden>
+      <button type="button" id="previous-slide">Précédent</button>
+      <span id="slide-position" role="status"></span>
+      <button type="button" id="next-slide">Suivant</button>
+    </nav>
+    <main>
+      <section class="slide tint" id="slide-1">
+        <p class="eyebrow">Présentation publique</p>
+        <h1>L’infrastructure de confiance pour la <em>finance communautaire.</em></h1>
+        <p class="lead">KOWO aide les communautés à se mettre d’accord sur leurs règles, à suivre leurs engagements et à garder un historique commun.</p>
+        <div class="deck-links slide-action">
+          <a href="https://play.google.com/store/apps/details?id=com.kowo.app">Google Play</a>
+          <a href="https://apps.apple.com/fr/app/kowo/id6777103160">App Store</a>
         </div>
-        <div class="cover-footer"><div class="pill-list"><span class="pill">Origin: Africa</span><span class="pill">Built for every community</span><span class="pill">Technology platform</span><span class="pill">Partner-led payments</span></div><div class="contact-line">getkowo.com · faycol.salami@getkowo.com</div></div>
-        <span class="slide-no">01</span>
-      </div>
-    </section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Vision</span><h2>Community finance already exists. <em>KOWO gives it world-class infrastructure.</em></h2><p>Des millions d'Africains épargnent, cotisent, s'entraident et financent des projets en groupe. KOWO transforme ces usages informels en expériences numériques simples, traçables et mobiles, sans se substituer aux partenaires financiers agréés.</p><div class="grid-3" style="margin-top:34px"><div class="card"><div class="icon">🤝</div><h3>Communautés</h3><p>Des groupes réels, familiaux, professionnels ou diasporiques.</p></div><div class="card"><div class="icon">📱</div><h3>Mobile-first</h3><p>Une expérience conçue pour smartphone et paiements mobiles africains.</p></div><div class="card"><div class="icon">🔐</div><h3>Confiance</h3><p>Historique, rôles, notifications et traçabilité pour réduire les litiges.</p></div></div><span class="slide-no">02</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><div class="grid-2"><div><span class="eyebrow">Problem</span><h2>Les groupes épargnent ensemble, mais les outils restent fragmentés.</h2><p>Cahiers, WhatsApp, Excel, espèces, captures d'écran Mobile Money : les usages existent, mais manquent de structure, de preuve et de lisibilité.</p></div><div class="problem-stack"><div class="problem-item"><span class="dot">1</span><b>Suivi manuel des cotisations</b></div><div class="problem-item"><span class="dot">2</span><b>Manque de preuves et d'historique exploitable</b></div><div class="problem-item"><span class="dot">3</span><b>Risque de retard, confusion ou contestation</b></div><div class="problem-item"><span class="dot">4</span><b>Accès limité à des solutions d'investissement encadrées</b></div><div class="problem-item"><span class="dot">5</span><b>Diaspora connectée mais mal intégrée aux cycles locaux</b></div></div></div><span class="slide-no">03</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Why now</span><h2>L'Afrique combine trois forces : <em>mobile money, diaspora et finance communautaire.</em></h2><div class="grid-3" style="margin-top:34px"><div class="card"><div class="number">1</div><div class="subnum">Usage culturel fort</div><p>L'épargne collective, les contributions et les solidarités financières sont déjà profondément ancrées.</p></div><div class="card"><div class="number">2</div><div class="subnum">Paiement mobile</div><p>Wave, Orange Money, MTN, Moov et les agrégateurs rendent les flux plus accessibles.</p></div><div class="card"><div class="number">3</div><div class="subnum">Diaspora</div><p>Les Africains de France, Belgique, Canada ou Royaume-Uni participent déjà aux projets familiaux et communautaires.</p></div></div><span class="slide-no">04</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Solution</span><h2>KOWO est une plateforme technologique d'épargne collective et de contribution communautaire.</h2><p>La plateforme permet de créer des groupes, définir des règles, suivre les contributions, notifier les membres, produire un historique et préparer l'accès futur à des services financiers via des partenaires agréés.</p><div class="grid-4" style="margin-top:30px"><div class="card"><div class="icon">🔁</div><h3>Épargne rotative</h3><p>Cycles, tours, montants et membres.</p></div><div class="card"><div class="icon">🌍</div><h3>Projets</h3><p>Contributions communautaires et jalons.</p></div><div class="card"><div class="icon">📊</div><h3>Simulation</h3><p>Éducation financière et marchés.</p></div><div class="card"><div class="icon">🏦</div><h3>Partenaires</h3><p>Paiements et investissement via acteurs agréés.</p></div></div><span class="slide-no">05</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Payment flow</span><h2>Les flux sont exécutés par les partenaires. <em>KOWO orchestre l'expérience.</em></h2><div class="flow"><div class="flow-card"><div><b>Utilisateur</b><span>Crée ou rejoint un groupe</span></div></div><div class="flow-card"><div><b>KOWO</b><span>Règles, suivi, historique, notifications</span></div></div><div class="flow-card"><div><b>FeexPay</b><span>Agrégation et traitement paiement</span></div></div><div class="flow-card"><div><b>Wallets</b><span>Wave, Orange Money, MTN, Moov, carte</span></div></div><div class="flow-card"><div><b>Bénéficiaire</b><span>Réception selon le cycle ou projet</span></div></div></div><div class="big-note">KOWO ne reçoit, ne détient et ne gère jamais directement les fonds des utilisateurs.</div><span class="slide-no">06</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Modules</span><h2>Un produit extensible, construit autour de la confiance communautaire.</h2><div class="grid-3" style="margin-top:30px"><div class="card"><h3>Épargne collective</h3><p>Organisation des groupes, règles, contributions, ordre de rotation, rappels et historique.</p></div><div class="card"><h3>Projets communautaires</h3><p>Collectes par objectif, jalons, visibilité et coordination des contributions.</p></div><div class="card"><h3>Clubs d'investissement</h3><p>Gouvernance, contributions et accès futur aux marchés via SGI ou partenaires agréés.</p></div><div class="card"><h3>Académie financière</h3><p>Simulation BRVM/NGX, éducation financière, contenus et tableaux de bord pédagogiques.</p></div><div class="card"><h3>Diaspora</h3><p>Participation possible depuis l'étranger lorsque les moyens de paiement compatibles existent.</p></div><div class="card"><h3>Reporting</h3><p>Traçabilité, exports, indicateurs et preuve d'organisation communautaire.</p></div></div><span class="slide-no">07</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Compliance model</span><h2>KOWO est positionné comme plateforme technologique, <em>pas comme établissement financier.</em></h2><div class="grid-2" style="margin-top:28px"><div class="card"><h3>KOWO fait</h3><p>Conception logicielle, organisation des groupes, suivi des contributions, historique, notifications, reporting et interface utilisateur.</p><div class="tag-grid"><span class="tag">Logiciel</span><span class="tag">Coordination</span><span class="tag">Traçabilité</span><span class="tag">Éducation</span></div></div><div class="card"><h3>KOWO ne fait pas</h3><p>Réception de fonds du public, gestion de fonds, service de paiement réglementé, conseil en investissement ou exécution d'ordres.</p><div class="tag-grid"><span class="tag">Pas banque</span><span class="tag">Pas PSP</span><span class="tag">Pas SGI</span><span class="tag">Pas gestionnaire</span></div></div></div><span class="slide-no">08</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><div class="business"><div><span class="eyebrow">Business model</span><h2>Un modèle de revenus simple, aligné avec les volumes communautaires.</h2><p>Le lancement reste volontairement accessible. L'objectif initial n'est pas de maximiser la commission, mais de construire l'adoption, la confiance et les volumes.</p></div><div class="pricing"><div class="price-row"><strong>1%</strong><p>Commission cible sur les cycles d'épargne collective.</p></div><div class="price-row"><strong>3%</strong><p>Commission cible sur les clubs d'investissement et fonctionnalités avancées.</p></div><div class="price-row"><strong>+</strong><p>Premium, exports, reporting, formations, partenaires et services futurs.</p></div></div></div><span class="slide-no">09</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><div class="grid-2"><div><span class="eyebrow">Market</span><h2>Née en Afrique. <em>Conçue pour toutes les communautés.</em></h2><p>KOWO démarre sur des corridors africains et européens, mais sa vision est universelle : toute communauté peut utiliser la plateforme dès lors que les services compatibles sont disponibles dans son pays.</p></div><div class="market-map"><span class="pin p1">Bénin</span><span class="pin p2">France</span><span class="pin p3">Canada</span><span class="pin p4">USA</span><span class="pin p5">Dubaï</span><span class="pin p6">Afrique</span></div></div><span class="slide-no">10</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Roadmap</span><h2>Une trajectoire progressive : applications mobiles, partenariats, Europe, investissement.</h2><div class="timeline"><div class="tl"><b>2026 · Now</b><p>KOWO by YandaTech, Android et iOS disponibles, premiers parcours communautaires.</p></div><div class="tl"><b>2026 · Next</b><p>Conformité renforcée, suivi des paiements et premières communautés actives.</p></div><div class="tl"><b>2026/27</b><p>KOWO SASU France si gouvernance possible, PSP Europe, diaspora pilote.</p></div><div class="tl"><b>2027</b><p>Partenariats SGI, simulation enrichie, accès encadré aux investissements.</p></div><div class="tl"><b>2028+</b><p>Afrique multi-pays, diaspora mondiale, API, offres premium et investisseurs.</p></div></div><span class="slide-no">11</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Technology</span><h2>Architecture pensée pour l'intégration : mobile, API, paiements, partenaires.</h2><div class="flow"><div class="flow-card"><div><b>Mobile app</b><span>Android &amp; iOS</span></div></div><div class="flow-card"><div><b>Backend</b><span>Groupes, règles, historique</span></div></div><div class="flow-card"><div><b>Payment APIs</b><span>FeexPay puis PSP Europe</span></div></div><div class="flow-card"><div><b>KYC / Risk</b><span>Contrôles et partenaires</span></div></div><div class="flow-card"><div><b>Investment APIs</b><span>SGI et partenaires agréés</span></div></div></div><div class="big-note">L'ambition : devenir l'interface de référence entre communautés africaines, paiements mobiles et services financiers partenaires.</div><span class="slide-no">12</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Security</span><h2>La confiance est une fonctionnalité produit, pas un argument marketing.</h2><div class="grid-3" style="margin-top:30px"><div class="card"><div class="icon">🔐</div><h3>Privacy by design</h3><p>Minimisation des données, sécurité dès la conception et séparation des rôles.</p></div><div class="card"><div class="icon">🧾</div><h3>Traçabilité</h3><p>Historique des contributions, cycles et décisions de groupe.</p></div><div class="card"><div class="icon">🛡️</div><h3>Risk management</h3><p>Vision inspirée GRC, ISO 27001, gestion des risques et conformité opérationnelle.</p></div></div><span class="slide-no">13</span></div></section>
-
-    <section class="slide light"><div class="slide-inner founder"><div class="founder-card"><div><div class="avatar">FS</div><h3>Fayçol SALAMI</h3><p style="color:rgba(255,255,255,.70)">Founder · KOWO<br>Founder · YandaTech EI France</p></div><div class="tag-grid"><span class="tag">Cybersecurity</span><span class="tag">GRC</span><span class="tag">ISO 27001</span><span class="tag">Risk</span><span class="tag">Service Delivery</span></div></div><div><span class="eyebrow">Founder</span><h2>Un profil hybride : produit, cybersécurité, conformité et exécution.</h2><p>Fayçol SALAMI porte KOWO depuis la conception produit jusqu'à la structuration juridique. Son expérience en cybersécurité, service delivery et transformation numérique donne à KOWO une orientation forte : confiance, gouvernance, conformité et qualité d'exécution.</p><p style="margin-top:16px">Email prioritaire : <strong>faycol.salami@getkowo.com</strong><br>Écosystème France : faycol.salami@yandatech.fr</p></div><span class="slide-no">14</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Brand system</span><h2>Une marque de finance communautaire : premium, humaine et sécurisante.</h2><div class="brand-system"><div><h3>Look & feel</h3><p>Vert profond pour la confiance, or pour la valeur, mint pour l'innovation. Typographie Jost pour garder une identité moderne, lisible et mobile-first.</p><div class="swatches" style="margin-top:22px"><div class="swatch s-green"></div><div class="swatch s-mint"></div><div class="swatch s-gold"></div><div class="swatch s-cream"></div></div></div><div class="font-sample"><strong>Jost</strong><p>Simple. Premium. Digital. Accessible.</p><div class="brand-row" style="margin-top:24px;margin-bottom:0"><img src="../assets/kowo-logo-official.jpeg" class="logo-img" alt="KOWO"><div class="wordmark" style="color:var(--green)">KO<span>WO</span></div></div></div></div><span class="slide-no">15</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Positioning</span><h2>Messages clés selon l'audience.</h2><div class="grid-4" style="margin-top:30px"><div class="card"><h3>Utilisateurs</h3><p>Organisez votre épargne collective simplement, depuis une seule application.</p></div><div class="card"><h3>PSP</h3><p>KOWO ne détient pas les fonds. Les flux passent par des partenaires agréés.</p></div><div class="card"><h3>Investisseurs</h3><p>Une infrastructure communautaire capable d'accompagner des usages et territoires multiples.</p></div><div class="card"><h3>SGI</h3><p>Un canal d'acquisition et d'éducation pour l'investissement encadré.</p></div></div><span class="slide-no">16</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner"><span class="eyebrow">Future</span><h2>De l'épargne collective à l'accès encadré aux marchés.</h2><div class="flow"><div class="flow-card"><div><b>1</b><span>Épargne communautaire</span></div></div><div class="flow-card"><div><b>2</b><span>Projets et contributions</span></div></div><div class="flow-card"><div><b>3</b><span>Éducation financière</span></div></div><div class="flow-card"><div><b>4</b><span>Clubs encadrés</span></div></div><div class="flow-card"><div><b>5</b><span>Investissement via SGI</span></div></div></div><div class="big-note">KOWO ne cherche pas à devenir une banque. KOWO veut devenir l'interface technologique qui connecte les communautés aux bons partenaires.</div><span class="slide-no">17</span></div></section>
-
-    <section class="slide light"><div class="slide-inner"><span class="eyebrow">Ask</span><h2>Partenaires recherchés.</h2><div class="grid-3" style="margin-top:30px"><div class="card"><div class="icon">💳</div><h3>Paiement</h3><p>PSP, agrégateurs, Mobile Money, cartes, SEPA et wallets.</p></div><div class="card"><div class="icon">📈</div><h3>Investissement</h3><p>SGI, courtiers, sociétés de gestion et partenaires pédagogiques.</p></div><div class="card"><div class="icon">🚀</div><h3>Accélération</h3><p>Incubateurs, business angels, fonds early-stage, French Tech et diaspora.</p></div></div><span class="slide-no">18</span></div></section>
-
-    <section class="slide dark"><div class="slide-inner cover"><div><div class="brand-row"><img src="../assets/kowo-logo-official.jpeg" class="logo-img" alt="Logo KOWO"><div><div class="wordmark">KO<span>WO</span></div><div class="deck-kicker">All communities · Community Finance</div></div></div><h1>Let's build the trusted layer for every community.</h1><p>Contact prioritaire : faycol.salami@getkowo.com<br>Contact général : contact@getkowo.com<br>Site : getkowo.com</p></div><div class="pill-list"><span class="pill">KOWO by YandaTech</span><span class="pill">YandaTech EI · France</span><span class="pill">Android live</span><span class="pill">iOS live</span></div><span class="slide-no">19</span></div></section>
-
-  </main>
-  <div class="nav"><button id="prev" aria-label="Précédent">‹</button><span class="counter" id="counter">01 / 19</span><button id="next" aria-label="Suivant">›</button></div>
-  <script>
-    const slides=[...document.querySelectorAll('.slide')];let i=0;const counter=document.getElementById('counter');
-    function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');history.replaceState(null,'','#slide-'+(i+1));}
-    document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
-    document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);});
-    const m=location.hash.match(/slide-(\d+)/);if(m){show(Number(m[1])-1)}
-  </script>
+      </section>
+      <section class="slide" id="slide-2">
+        <p class="eyebrow">Le besoin</p>
+        <h2>Cotiser ensemble demande des règles claires.</h2>
+        <p class="lead">Quand les décisions restent dans une messagerie et le suivi dans un tableur, chaque membre doit reconstituer sa propre version du cycle. KOWO rassemble les échéances, les décisions et les contributions déclarées au même endroit.</p>
+        <ul class="points">
+          <li><strong>Pour les familles</strong>Préparer une dépense commune et suivre les engagements de chacun.</li>
+          <li><strong>Pour les groupes d’épargne</strong>Fixer la fréquence, le montant et l’ordre des tours.</li>
+          <li><strong>Pour les associations</strong>Coordonner leurs membres, annonces, événements et projets.</li>
+        </ul>
+      </section>
+      <section class="slide tint" id="slide-3">
+        <p class="eyebrow">Le produit</p>
+        <h2>Un cycle privé, du premier vote au dernier tour.</h2>
+        <ul class="points">
+          <li><strong>Inviter</strong>Les membres rejoignent le cycle sur invitation et leur identité est vérifiée avant participation.</li>
+          <li><strong>Décider</strong>Les membres votent sur l’ordre de passage. L’administrateur valide le résultat.</li>
+          <li><strong>Suivre</strong>Chacun retrouve ses échéances et les contributions enregistrées. Selon les règles du cycle, une caution peut être prévue.</li>
+        </ul>
+        <p class="slide-action"><a href="/produit.html">Voir les fonctionnalités</a></p>
+      </section>
+      <section class="slide" id="slide-4">
+        <p class="eyebrow">État du service</p>
+        <h2>Le périmètre des paiements par territoire.</h2>
+        <ul class="points">
+          <li><strong>Bénin et autres marchés africains</strong>L’application permet de suivre les contributions sans encaissement intégré. Un pilote est en préparation au Bénin.</li>
+          <li><strong>Europe · EUR</strong>Stripe Connect est intégré pour certains parcours éligibles. La disponibilité dépend du parcours et des conditions affichées dans l’application.</li>
+        </ul>
+        <p class="slide-action">KOWO organise le suivi. L’exécution des paiements intégrés relève du prestataire de paiement du parcours concerné.</p>
+      </section>
+      <section class="slide tint" id="slide-5">
+        <p class="eyebrow">La confiance</p>
+        <h2>Des rôles clairs à chaque étape.</h2>
+        <ul class="points">
+          <li><strong>La communauté</strong>Définit ses règles et organise ses décisions dans l’application.</li>
+          <li><strong>KOWO</strong>Fournit le logiciel pour coordonner les membres, les échéances et l’historique.</li>
+          <li><strong>Le partenaire habilité</strong>Exécute les opérations financières pour les parcours intégrés qui relèvent de son périmètre.</li>
+        </ul>
+        <p class="slide-action"><a href="/confiance.html">Consulter le Centre de confiance</a></p>
+      </section>
+      <section class="slide" id="slide-6">
+        <p class="eyebrow">Priorités</p>
+        <h2>Valider les parcours avant de les étendre.</h2>
+        <ul class="points">
+          <li><strong>Application</strong>Améliorer l’organisation des groupes privés et la fiabilité du suivi.</li>
+          <li><strong>Pilote au Bénin</strong>Préparer le cadre opérationnel avec des partenaires habilités.</li>
+          <li><strong>Autres usages</strong>Les collectes publiques sont suspendues. L’espace Marché reste pédagogique. Les services financiers futurs dépendent des partenariats et conditions applicables.</li>
+        </ul>
+      </section>
+      <section class="slide tint" id="slide-7">
+        <p class="eyebrow">Partenariats</p>
+        <h2>Construisons les prochains parcours ensemble.</h2>
+        <p class="lead">KOWO souhaite échanger avec des communautés intéressées par un pilote, des prestataires de paiement et des institutions.</p>
+        <div class="deck-links slide-action">
+          <a href="/partenaires.html">Explorer les partenariats</a>
+          <a href="/ressources.html#documents-confidentiels">Demander un dossier</a>
+          <a href="mailto:contact@getkowo.com">Contacter l’équipe</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/pitch.js"></script>
 </body>
 </html>

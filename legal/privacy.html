@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="Politique de confidentialité KOWO : données personnelles, prestataires, hébergement, KYC, OTP, sécurité et droits des utilisateurs."/>
@@ -53,7 +56,7 @@ footer{background:#061810;color:rgba(255,255,255,.54);padding:28px 32px;text-ali
   <div class="hero-inner">
     <span class="tag">🔒 Données personnelles</span>
     <h1>Politique de confidentialité</h1>
-    <p class="meta">Version 1.2 · Dernière mise à jour : 2026 · contact@getkowo.com</p>
+    <p class="meta">Version 1.5 · Mise à jour du 29 décembre 2026 · contact@getkowo.com</p>
   </div>
 </header>
 
@@ -71,6 +74,7 @@ footer{background:#061810;color:rgba(255,255,255,.54);padding:28px 32px;text-ali
     <li><a href="#finalites">Finalités</a></li>
     <li><a href="#base">Base légale</a></li>
     <li><a href="#prestataires">Prestataires</a></li>
+    <li><a href="#nda">Signature de l’accord de confidentialité</a></li>
     <li><a href="#kyc">KYC et OTP</a></li>
     <li><a href="#conservation">Conservation</a></li>
     <li><a href="#transferts">Transferts internationaux</a></li>
@@ -102,7 +106,8 @@ footer{background:#061810;color:rgba(255,255,255,.54);padding:28px 32px;text-ali
     <li>données d’usage : groupes, contributions, projets, historiques, messages internes et journaux d’activité ;</li>
     <li>données de sécurité : OTP, traces techniques, logs de connexion, informations d’appareil ;</li>
     <li>données KYC lorsque nécessaire : pièces d’identité, selfie, résultats de vérification, contrôles anti-fraude ;</li>
-    <li>données liées aux demandes de support ou aux échanges avec l’équipe KOWO.</li>
+    <li>données liées aux demandes de support, de partenariat ou d’accès aux ressources confidentielles, telles que le nom, les coordonnées professionnelles, l’organisme et les informations fournies lors des échanges ;</li>
+    <li>pour les parcours où un prestataire de paiement intervient, références d’opération, montants, devise et statuts nécessaires au suivi.</li>
   </ul>
 </section>
 
@@ -116,7 +121,8 @@ footer{background:#061810;color:rgba(255,255,255,.54);padding:28px 32px;text-ali
     <li>prévenir la fraude, sécuriser le service et détecter les usages abusifs ;</li>
     <li>répondre aux obligations légales, de sécurité ou de conformité lorsqu’elles s’appliquent ;</li>
     <li>améliorer l’expérience utilisateur et la stabilité de l’application ;</li>
-    <li>faciliter l’intégration avec des partenaires techniques, KYC ou de paiement lorsque les fonctionnalités concernées sont disponibles.</li>
+    <li>faciliter l’intégration avec des partenaires techniques, KYC ou de paiement lorsque les fonctionnalités concernées sont disponibles ;</li>
+    <li>traiter les demandes d’accès aux ressources confidentielles et gérer les échanges liés à l’accord de confidentialité.</li>
   </ul>
 </section>
 
@@ -134,7 +140,15 @@ footer{background:#061810;color:rgba(255,255,255,.54);padding:28px 32px;text-ali
     <tr><td>Domaine</td><td>IONOS ou un autre bureau d’enregistrement peut être utilisé pour la gestion du nom de domaine.</td></tr>
     <tr><td>KYC</td><td>Sumsub peut être utilisé pour la vérification d’identité, les contrôles documentaires et anti-fraude.</td></tr>
     <tr><td>OTP / SMS</td><td>Twilio peut être utilisé pour l’envoi de codes de vérification, messages transactionnels et notifications de sécurité.</td></tr>
+    <tr><td>Paiements éligibles en EUR</td><td>Stripe peut intervenir via Stripe Connect lorsque le parcours le propose. Consultez la <a href="https://stripe.com/fr/privacy">politique de confidentialité de Stripe</a> pour les traitements qu’il réalise.</td></tr>
   </table>
+</section>
+
+<section id="nda">
+  <h2>Signature de l’accord de confidentialité</h2>
+  <p>Pour établir l’accord et donner accès au dossier demandé, YandaTech traite le nom, l’adresse e-mail, l’organisation, la fonction déclarée et le motif de la demande. KOWO envoie un code pour vérifier l’accès à l’adresse e-mail, puis enregistre le consentement exprimé, l’heure de la signature et la version du document présenté.</p>
+  <p>La messagerie du domaine KOWO achemine le code de vérification et la confirmation de signature destinée à l’équipe KOWO. La confirmation contient la référence de l’accord, le dossier demandé et les informations utiles à son suivi. L’équipe KOWO examine la demande avant d’envoyer sa décision par e-mail. Les demandes, traces et documents privés sont traités dans Supabase et la messagerie IONOS.</p>
+  <p>Le lien vers le dossier expire 24 heures après la validation de la demande. L’accord signé et sa preuve sont conservés selon les besoins d’exécution de l’accord et de défense des droits de ses parties. Les demandes relatives à vos données peuvent être adressées à <a href="mailto:contact@getkowo.com">contact@getkowo.com</a>.</p>
 </section>
 
 <section id="kyc">

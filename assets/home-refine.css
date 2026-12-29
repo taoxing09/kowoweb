@@ -5,3 +5,9 @@ body{font-size:17px}.nav-center{font-size:14px}.nav-download{font-size:13px}.ove
 @keyframes network-flow{to{stroke-dashoffset:-130}}@keyframes network-pulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media(max-width:980px){.reality{padding-bottom:110px}.reality-grid{grid-template-columns:1fr 1fr}.reality-grid article:last-child{grid-column:1/-1}.global-copy{text-align:left}.global-copy>p:not(.eyebrow){margin-inline:0}}
 @media(max-width:700px){body{font-size:16px}.overline,.eyebrow{font-size:10px}.hero-lead{font-size:18px}.reality{padding-bottom:90px}.reality-grid{grid-template-columns:1fr;margin-top:34px}.reality-grid article:last-child{grid-column:auto}.reality-grid h3{margin-top:28px}.reality-answer{align-items:flex-start;padding:21px}.network-map{inset:12px 8px 68px;width:calc(100% - 16px);height:calc(100% - 80px)}.network-map text{font-size:12px}.world-caption>span{font-size:8px}}
+
+.bento-card .card-top { justify-content: flex-end; }
+.clarity-grid p { font-size: 1rem; }
+.clarity-grid span { display: block; overflow-wrap: anywhere; }
+.mobile-menu a:focus-visible,
+.nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
