@@ -213,7 +213,6 @@ body.kw-home,body.kw-page{background:radial-gradient(ellipse 75% 680px at 85% 4%
 .kw-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 90% 15%,#fdf2d1,transparent 58%),linear-gradient(130deg,#b3e4d7,#e2f4e9);padding:30px 16px;border-radius:30px;scroll-margin-top:16px}
 .kw-stage small{font-size:14px;color:#234c40}
 .kw-stage a,.kw-more,.kw-use{color:#10583e;font-weight:700;font-size:16px;text-underline-offset:4px}
-#walkthrough{width:min(100%,302px);background:#0b241e;padding:7px;border-radius:41px;box-shadow:0 18px 34px #0b493a38,0 0 0 2px #63877b;margin-bottom:12px}
 .kw-screen{min-height:402px;border-radius:34px;padding:23px 18px;background:linear-gradient(160deg,#08342a 10%,#146149 58%,#e9f1eb 58.2%);color:white}
 .kw-screen[hidden]{display:none!important}.kw-screen-head{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:.13em;font-weight:700;margin-bottom:26px}
 .kw-screen-head img{border-radius:11px}.kw-screen small{color:#d7fcec}

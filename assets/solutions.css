@@ -48,3 +48,13 @@
 @media(prefers-reduced-motion:no-preference){.vmodule:hover{transform:translateY(-4px)}.vhero img{animation:arrive .65s ease-out}@keyframes arrive{from{transform:translateY(12px);opacity:.7}}}
 @media(max-width:850px){.v4 .vhero:has(img),.vsteps,.vduo{grid-template-columns:1fr;gap:24px}.vhero img{aspect-ratio:1.5;height:auto;max-height:420px}.vduo{max-width:410px}.v4 h1{font-size:clamp(38px,8vw,60px)}}
 @media(max-width:620px){.vgrid{grid-template-columns:1fr}.v4 #walkthrough{padding:24px 12px}.v4 #walkthrough h2,.v4 #walkthrough small{margin-left:10px}.vduo>div{padding:5px;border-radius:32px}.vopt{gap:7px;padding:10px}.vactions{gap:5px 16px}.vhero img{border-radius:24px}}
+.v4 #walkthrough{width:100%;max-width:none;box-shadow:none}
+.v4 .vbar img{flex:none}
+.v4 .vdevice{overflow-wrap:normal}
+.v4 .vopt div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){.v4 .vdevice{padding:10px}.vopt svg{width:18px}.v4 #walkthrough{padding-inline:7px}.v4 .vopt{padding:8px}}
+.kw-page .inquiry{max-width:780px;padding-block:54px}
+.inquiry label{display:grid;gap:6px;margin:18px 0;font-weight:700}
+.inquiry :is(input,textarea,select){border-radius:14px;border:1px solid #799a89;padding:14px;background:white;color:#123629;font:400 17px Jost,sans-serif;width:100%}
+.inquiry button{cursor:pointer;font:700 17px Jost,sans-serif}
+.inquiry p{max-width:65ch;color:#374f44}
