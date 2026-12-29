@@ -176,3 +176,4 @@
 .v4 #usages .case-nav[hidden]+.vgrid article :is(h3,p){max-width:none}
 .v4 #usages .case-nav[hidden]+.vgrid article:not(:last-child) :is(small,a,p){color:#124332}
 .case-nav[hidden]+.vgrid article:after{display:none}
+.case-nav+.vgrid article:after{-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}

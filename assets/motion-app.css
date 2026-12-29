@@ -142,3 +142,10 @@
 .v4 .mx-hero .mx-stage:not(.paused):has(.mx-controls) .mx-light{animation:drift 12s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateY(-2%) rotate(-6deg)}}
 }
+.v4 .mx-hero .mx-stage .mx-light{
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 89%,transparent);
+ mask-image:linear-gradient(to right,transparent,#000 22%,#000 89%,transparent)
+}
+@media(max-width:850px){
+ .v4 .mx-hero .mx-stage .mx-light{-webkit-mask-image:none;mask-image:none}
+}
