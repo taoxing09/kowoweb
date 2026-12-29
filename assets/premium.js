@@ -15,16 +15,30 @@
  if(!reduce&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('kw-enter');io.unobserve(e.target)}}));
  document.querySelectorAll('[data-reveal]').forEach(n=>io.observe(n));
- const stage=document.querySelector('.product-stage'),device=stage?.querySelector('.device');
- if(device&&matchMedia('(pointer:fine)').matches){
- stage.onpointermove=e=>{const r=stage.getBoundingClientRect();device.style.translate=((e.clientX-r.left)/r.width-.5)*10+'px '+((e.clientY-r.top)/r.height-.5)*8+'px'};
- stage.onpointerleave=()=>device.style.translate='0 0';}
  }
- if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'')||location.hash.includes('='))return;
+ // Keep native navigation and history. No prefetch of private or token-bearing routes.
+ const net=navigator.connection;
+ if(net?.saveData||/^(slow-2g|2g|3g)$/.test(net?.effectiveType)||location.search||location.hash.includes('=')||document.querySelector('[data-nda-dialog]'))return;
  const warmed=new Set([location.pathname]);
- const prime=a=>{if(!a||a.origin!==location.origin||a.search||a.hash||warmed.has(a.pathname)||!/^\/(?:en\/)?(?:|(?:produit|product|confiance|trust|partenaires|partners|ressources|resources|pitch|brand-book)\.html)$/.test(a.pathname))return;
- warmed.add(a.pathname);const link=document.createElement('link');link.rel='prefetch';link.href=a.href;link.referrerPolicy='no-referrer';document.head.append(link)};
- for(const name of ['pointerover','focusin','touchstart']) document.addEventListener(name,e=>prime(e.target.closest('a')), {passive:true});
- const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,600));
- idle(()=>document.querySelectorAll('.kw-nav-links a').forEach(prime));
+ const allowed=/^\/(?:en\/)?(?:|(?:produit|product|confiance|trust|partenaires|partners|ressources|resources|pitch|brand-book|bridge|kowo-partners|cycles-prives|private-cycles|communautes|communities|collectes|fundraising|marches|markets|pitch\/kowo-pitch-deck)\.html)$/;
+ function prime(a){
+  if(!a||a.origin!==location.origin||a.search||a.hash.includes('=')||a.hasAttribute('download')||warmed.size>3||warmed.has(a.pathname)||!allowed.test(a.pathname))return;
+  const hint=document.createElement('link');
+  if(!hint.relList.supports?.('prefetch'))return;
+  warmed.add(a.pathname);
+  hint.rel='prefetch';hint.href=a.pathname;hint.referrerPolicy='no-referrer';document.head.append(hint);
+ }
+ let pending;
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse')return;
+  const a=e.target.closest('a[href]');
+  clearTimeout(pending);
+  if(a)pending=setTimeout(()=>prime(a),75);
+ });
+ document.addEventListener('pointerout',()=>clearTimeout(pending));
+ document.addEventListener('focusin',e=>prime(e.target.closest('a[href]')));
+ document.addEventListener('touchstart',e=>prime(e.target.closest('a[href]')),{passive:true});
+ document.querySelector('.kw-menu-toggle')?.addEventListener('click',e=>{
+  if(e.currentTarget.getAttribute('aria-expanded')==='true')prime(document.querySelector('#kw-mobile a:not([aria-current])'));
+ });
 })();

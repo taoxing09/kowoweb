@@ -9,3 +9,7 @@ if(form) {
   });
   form.hidden=false;
 }
+
+if(form)document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{
+ form.querySelector('select').selectedIndex=Number(a.dataset.topic);
+}));

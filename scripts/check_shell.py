@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 import re,sys
 r=Path(sys.argv[1])
 pages=['index.html','produit.html','confiance.html','partenaires.html','ressources.html','legal/conformite.html','legal/mentions.html','legal/privacy.html','legal/cgu.html','brand-book.html','pitch/kowo-pitch-deck.html','en/index.html','en/product.html','en/trust.html','en/partners.html','en/resources.html','en/pitch.html']
+pages += ['cycles-prives.html','communautes.html','collectes.html','marches.html','bridge.html','kowo-partners.html','en/private-cycles.html','en/communities.html','en/fundraising.html','en/markets.html','en/bridge.html','en/kowo-partners.html']
 footers={}
 for name in pages:
     s=(r/name).read_text()
@@ -25,8 +26,17 @@ for name in pages:
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
         __import__('json').loads(block)
     if name in ('index.html','en/index.html'):
-        assert s.count('class="vmodule"')==4 and s.count('class="mx-slide"')==4 and 'vdevice' not in s
+        assert s.count('class="vmodule"')==6 and s.count('class="mx-slide"')==4 and 'vdevice' not in s
         assert 'kowo-app-screenshot' not in s and 'kw-screen' not in s
     if name in ('pitch/kowo-pitch-deck.html','en/pitch.html'):
         assert all(f'id="slide-{i}"' in s for i in range(1,8))
 print('Pitch links, structured data and mobile views checked')
+for path in pages:
+    s=(r/path).read_text()
+    assert '/assets/premium.css?v=9' in s and '/assets/premium.js?v=9' in s,path
+    if 'class="v4"' in s:
+        assert s.count('class="vmodule"')==6 and 'KOWO Bridge' in s and 'KOWO Partners' in s,path
+    if 'class="routes"' in s:
+        assert 'KOWO Family' in s and '#commerce' in s and '#finance' in s,path
+    if path.endswith(('bridge.html','kowo-partners.html')):
+        assert 'class="mx-stage"' not in s,path
