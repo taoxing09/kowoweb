@@ -18,3 +18,14 @@ for name in pages:
 for f in ('assets/jost-400.woff','assets/jost-700.woff','assets/premium.css','assets/premium.js','assets/Jost-OFL.txt'):
     assert (r/f).is_file(), f
 print(f'Unified static navigation/footer and self-hosted fonts: {len(pages)} pages')
+for name in pages:
+    s=(r/name).read_text()
+    assert s.count('>Pitch deck</a>')==2,name
+    assert '↗' not in s and '👋' not in s,name
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+        __import__('json').loads(block)
+    if name in ('index.html','en/index.html'):
+        assert s.count('class="kw-case"')==s.count('class="kw-screen"')==4
+    if name in ('pitch/kowo-pitch-deck.html','en/pitch.html'):
+        assert all(f'id="slide-{i}"' in s for i in range(1,8))
+print('Pitch links, structured data and module demonstrations checked')

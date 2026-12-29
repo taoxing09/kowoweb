@@ -13,7 +13,7 @@ function showSlide(index, updateURL = false) {
   previous.setAttribute('aria-disabled', String(active === 0));
   next.setAttribute('aria-disabled', String(active === slides.length - 1));
   position.textContent = `${active + 1} ${separator} ${slides.length}`;
-  if (updateURL) history.replaceState(null, '', '#' + slides[active].id);
+  if (updateURL) {history.replaceState(null, '', '#' + slides[active].id);controls.scrollIntoView({block:'nearest'});}
 }
 
 function readHash() {
@@ -32,3 +32,5 @@ document.addEventListener('keydown', event => {
 
 readHash();
 controls.hidden = false;
+const printButton=document.querySelector('#kw-print');
+if(printButton){printButton.hidden=false;printButton.addEventListener('click',()=>window.print());}
