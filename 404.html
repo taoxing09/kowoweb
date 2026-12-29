@@ -1,1 +1,34 @@
-<!doctype html><html><head><meta charset="utf-8"><script>const m=location.pathname.match(/^\/invite\/([^/]+)\/?$/i);if(m){location.replace('/invite/?code='+encodeURIComponent(m[1]))}else{location.replace('/')}</script></head><body></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page introuvable — KOWO</title>
+  <link rel="stylesheet" href="/assets/page.css">
+  <script>
+    const invitation = location.pathname.match(/^\/invite\/([^/]+)\/?$/i);
+    if (invitation) {
+      try {
+        const code = decodeURIComponent(invitation[1]);
+        location.replace('/invite/?code=' + encodeURIComponent(code));
+      } catch {
+        location.replace('/invite/');
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="page-section page-container">
+    <p class="page-kicker">KOWO · 404</p>
+    <h1 class="page-title">Page introuvable</h1>
+    <div class="page-buttons">
+      <a class="page-button primary" href="/">Retour à l’accueil</a>
+      <a class="page-button" href="/en/" lang="en">English homepage</a>
+    </div>
+  </main>
+</body>
+</html>
