@@ -57,6 +57,7 @@ assert routes_to_app('/invite/KOWO-TEST-0000')
 assert not any(map(routes_to_app,['/invite/','/invite','/invite/index.html','/join/','/']))
 bridge=(root/'invite/index.html').read_text()
 assert bridge==(root/'join/index.html').read_text()
-assert "'kowo://invite/' + encodeURIComponent(code)" in bridge and 'kowo://invite/?' not in bridge
+assert "'kowo://invite/' + encodeURIComponent(value)" in bridge and 'kowo://invite/?' not in bridge
+assert 'button.href = deepLink(code)' in bridge and 'location.href = deepLink(entry.toUpperCase())' in bridge
 assert "location.replace('/join/?code='" in (root/'404.html').read_text()
 print('Invitation links, fallback and Apple association checked')
