@@ -28,19 +28,3 @@
  const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,600));
  idle(()=>document.querySelectorAll('.kw-nav-links a').forEach(prime));
 })();
-(()=>{
- const cases=[...document.querySelectorAll('.kw-case')],screens=[...document.querySelectorAll('.kw-screen')];
- if(!cases.length||cases.length!==screens.length)return;
- const select=(index,byHand)=>{
-  cases.forEach((card,i)=>{
-   const current=i===index;
-   card.querySelector('button').setAttribute('aria-pressed',String(current));
-   screens[i].hidden=!current;
-   screens[i].querySelector('details').open=current;
-  });
-  if(byHand&&matchMedia('(max-width:960px)').matches)document.querySelector('.kw-stage').scrollIntoView({block:'nearest'});
- };
- cases.forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>select(i,true)));
- const fromHash=()=>{const i=cases.findIndex(c=>'#'+c.id===location.hash);if(i>=0)select(i,false)};
- select(0,false);fromHash();window.addEventListener('hashchange',fromHash);
-})();
