@@ -19,7 +19,7 @@ touch "$output_dir/.nojekyll"
 find . -maxdepth 1 -type f -name '*.html' -exec cp -t "$output_dir/" {} +
 find assets design-system docs en invite legal partners pitch platform resources trust trust-center \
   -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.svg' -o -name '*.jpg' \
-             -o -name '*.jpeg' -o -name '*.png' -o -name '*.webp' -o -name '*.woff2' \) \
+             -o -name '*.jpeg' -o -name '*.png' -o -name '*.webp' -o -name '*.woff2' -o -name '*.woff' -o -name 'Jost-OFL.txt' \) \
   -exec cp --parents -t "$output_dir/" {} +
 
 if [[ -n "${KOWO_NDA_ENDPOINT:-}" ]]; then

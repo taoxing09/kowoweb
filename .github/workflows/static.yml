@@ -40,6 +40,7 @@ jobs:
       - name: Verify public build
         run: |
           python3 scripts/check_public.py _site
+          python3 scripts/check_shell.py _site
           node --test supabase/functions/kowo-nda/core.test.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
