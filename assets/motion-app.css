@@ -93,3 +93,52 @@
 @media(max-width:850px){.mx-stage .mx-light{inset:-5%}.mx-stage{padding-top:20px}.mx-stage .mx-controls{max-width:100%;width:100%}}
 @media(max-width:390px){.mx-stage .mx-controls{gap:2px;padding:3px}.mx-controls button{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.mx-hero>div:first-child>*{animation:none}.mx-hero .mx-phone{animation-duration:.58s}.mx-stage .mx-controls button{transition:color .15s,background-color .15s}}
+
+/* One continuous surface for the message and the device. */
+.v4 #walkthrough.mx-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 77% 42%,#198e73,transparent 45%),linear-gradient(125deg,#061e1a 4%,#093d32 62%,#04211f);
+ color:white;border:1px solid #fff9;border-radius:clamp(28px,4vw,54px);
+ box-shadow:inset 0 2px 2px #ffffff38,0 24px 54px -24px #00291e66;
+ margin:22px auto 28px;padding:22px 0;gap:0;grid-template-columns:49% 51%;
+}
+.v4 .mx-hero>div:first-child{padding:clamp(26px,4vw,60px) 0 clamp(26px,4vw,60px) clamp(28px,4vw,58px);z-index:1}
+.v4 #walkthrough.mx-hero small{display:inline-flex;align-items:center;gap:11px;color:#ceffea;font-size:12px;letter-spacing:.16em}
+.v4 #walkthrough.mx-hero small:before{content:"";flex:none;width:8px;height:8px;background:#ffdc81;border-radius:50%;box-shadow:0 0 0 5px #ffdc8117,0 0 18px #ffdc8177}
+.v4 #walkthrough h1{font-size:clamp(42px,5.45vw,79px);letter-spacing:-.052em;line-height:1.02;text-wrap:pretty;margin:26px 0 22px;max-width:none;overflow-wrap:normal}
+.v4 #walkthrough h1 em{color:#9bf7d1;letter-spacing:-.055em}
+.v4 .mx-hero>div:first-child p{color:#dbebe4;max-width:39ch;line-height:1.46;font-size:clamp(17px,1.52vw,21px)}
+.v4 .mx-hero .vactions{margin-top:30px}
+.v4 #walkthrough .vlink{font-size:16px;min-height:50px;padding:14px 19px;gap:8px;background:linear-gradient(120deg,#ffffff24,#ffffff09);border-color:#ffffff4f;color:white;box-shadow:inset 0 1px 1px #ffffff21}
+.v4 #walkthrough .solid{background:linear-gradient(115deg,#ddffed,#84efc9);box-shadow:inset 0 2px 1px #fff9,0 8px 26px #011b1455;color:#092e25}
+.v4 #walkthrough .vlink:focus-visible{outline-color:#ffe28c}
+.v4 .mx-stage{background:none;border:none;box-shadow:none;overflow:visible;padding:10px 12px 0;isolation:auto;gap:14px;grid-template-columns:minmax(0,1fr)}
+.mx-stage:before,.mx-stage:after{display:none}
+.v4 .mx-hero .mx-stage .mx-light{inset:0 -7% 0 39%;background:url(weave.svg) center/100% auto no-repeat;position:absolute;animation:none;pointer-events:none}
+.v4 .mx-hero .mx-stage{position:static}
+.mx-stage .mx-phone{box-shadow:0 30px 48px -12px #001510a6,0 2px 7px #041e18aa,inset 0 0 0 1px #fff9,inset 0 0 0 3px #162820}
+.v4 .mx-stage .mx-controls{max-width:100%;background:#04261ea6;border-color:#c3ffe04d}
+.v4 .mx-stage .mx-note{font-size:13px;color:#c6e7dc;letter-spacing:.02em}
+@media(min-width:851px) and (max-width:1130px),(max-width:555px){
+.v4 .mx-stage .mx-controls{width:min(360px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+}
+@media(max-width:850px){
+.v4 #walkthrough.mx-hero{grid-template-columns:100%;gap:16px;padding:0 0 18px;background:radial-gradient(ellipse at 52% 69%,#127760,transparent 52%),#062b24}
+.v4 .mx-hero>div:first-child{padding:32px clamp(19px,5vw,36px) 0}
+.v4 #walkthrough h1{font-size:clamp(33px,10.6vw,62px);margin:18px 0}
+.v4 #walkthrough .vactions{gap:8px;margin-top:22px}
+.v4 #walkthrough .vlink{font-size:15px;flex:0 1 auto;padding:12px 14px}
+.v4 .mx-hero .mx-stage{position:relative}
+.v4 .mx-hero .mx-stage .mx-light{inset:-5% -22% 10%;background-size:100% auto}
+.v4 .mx-stage .mx-phone{width:min(285px,100%)}
+}
+@media(max-width:470px){
+.v4 #walkthrough.mx-hero{width:calc(100% + 16px);margin:12px -8px 22px}
+.v4 #walkthrough .vactions .vlink{font-size:14px;padding:10px 9px;min-height:46px;gap:5px;flex:1 0 auto}
+.v4 #walkthrough .vlink svg{width:16px}
+}
+@media(max-width:374px){.v4 #walkthrough .vactions .vlink{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference) and (min-width:851px){
+.v4 .mx-hero .mx-stage:not(.paused):has(.mx-controls) .mx-light{animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-2%) rotate(-6deg)}}
+}

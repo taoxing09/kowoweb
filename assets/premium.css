@@ -225,3 +225,18 @@ body.kw-page,body.kw-editorial{background:radial-gradient(ellipse 100% 500px at 
 .kw-nav-cta:hover{translate:0 -2px}
 }
 }
+
+@media screen{
+body.kw-page .hero-panel,body.kw-page .page-cta{
+ background:linear-gradient(125deg,#06291fff,#073d31e8 60%,#09645191),url(weave.svg) center right / cover no-repeat,#073b30!important;
+ box-shadow:inset 0 2px 1px #ffffff40,0 24px 54px -26px #002d2688!important
+}
+body.kw-page .hero-panel .panel-row{background:linear-gradient(110deg,#ffffff22,#051d1966);border-color:#ffffff3d;box-shadow:inset 0 1px 1px #ffffff21}
+body.kw-page .hero-panel .panel-row small{color:#e2f6ec}
+body.kw-page .page-hero .page-kicker{display:inline-flex;align-items:center;gap:10px}
+body.kw-page .page-hero .page-kicker:before{content:"";width:20px;height:3px;background:#d09721;border-radius:2px}
+body.kw-page .page-card:not(.dark-card){background:linear-gradient(125deg,#fffe,#ffffff96);border-radius:26px}
+body.kw-page .dark .page-card{background:linear-gradient(120deg,#ffffff16,#ffffff06)}
+body .kw-nav .kw-nav-cta{box-shadow:inset 0 1px 2px #fff4,0 6px 12px -5px #01291c55}
+body .kw-footer{background:radial-gradient(ellipse at 78% 0,#124b3d,transparent 58%),linear-gradient(135deg,#092f25,#041e19)!important}
+}

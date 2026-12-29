@@ -24,3 +24,24 @@ for (const stage of document.querySelectorAll('.mx-stage')) {
  controls.hidden=false;
  schedule();
 }
+
+// Deep-linked examples remain accessible even without scripts.
+for(const nav of document.querySelectorAll('.case-nav')){
+ const buttons=[...nav.querySelectorAll('button')];
+ const stories=buttons.map(b=>document.getElementById(b.getAttribute('aria-controls')));
+ if(!stories.length||stories.some(s=>!s))continue;
+ function select(index){
+  stories.forEach((s,i)=>{
+   s.hidden=i!==index;
+   buttons[i].setAttribute('aria-pressed',String(i===index));
+  });
+ }
+ function fromLink(){
+  const index=stories.findIndex(s=>'#'+s.id===location.hash);
+  if(index>=0)select(index);
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ nav.hidden=false;
+ select(0);fromLink();
+ window.addEventListener('hashchange',fromLink);
+}

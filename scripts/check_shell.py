@@ -33,10 +33,18 @@ for name in pages:
 print('Pitch links, structured data and mobile views checked')
 for path in pages:
     s=(r/path).read_text()
-    assert '/assets/premium.css?v=9' in s and '/assets/premium.js?v=9' in s,path
+    assert '/assets/premium.css?v=10' in s and '/assets/premium.js?v=9' in s,path
     if 'class="v4"' in s:
         assert s.count('class="vmodule"')==6 and 'KOWO Bridge' in s and 'KOWO Partners' in s,path
     if 'class="routes"' in s:
         assert 'KOWO Family' in s and '#commerce' in s and '#finance' in s,path
     if path.endswith(('bridge.html','kowo-partners.html')):
         assert 'class="mx-stage"' not in s,path
+for name in ('index.html','en/index.html','produit.html','en/product.html'):
+    s=(r/name).read_text()
+    stories=re.findall('aria-controls="(case-[0-9]+)"',s)
+    assert len(set(stories))==7 and all(s.count(f'id="{x}"')==1 for x in stories),name
+    assert s.count('class="case-art"')==7 and 'motion-app.js?v=10' in s,name
+for name in ('index.html','en/index.html','pitch/kowo-pitch-deck.html','en/pitch.html'):
+    assert not re.search('née au Bénin|born in Benin',(r/name).read_text(),re.I),name
+assert (r/'assets/weave.svg').is_file()
