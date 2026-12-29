@@ -1,1 +1,26 @@
-{"applinks":{"details":[{"appIDs":["95U49RY6G6.fr.yandatech.kowo"],"components":[{"/":"/invite/*","comment":"KOWO invitation links"},{"/":"/invite/","?":{"code":"*"},"comment":"KOWO invitation query links"}]}]}}
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "95U49RY6G6.fr.yandatech.kowo"
+        ],
+        "components": [
+          {
+            "/": "/invite/",
+            "exclude": true,
+            "comment": "Let the website convert ?code= to kowo://invite/CODE"
+          },
+          {
+            "/": "/invite/index.html",
+            "exclude": true
+          },
+          {
+            "/": "/invite/?*",
+            "comment": "Direct app links require a nonempty path segment"
+          }
+        ]
+      }
+    ]
+  }
+}
