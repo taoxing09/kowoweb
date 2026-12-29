@@ -43,13 +43,24 @@ for item in entries:
   assert pages[q].alts==d.alts, f'Nonreciprocal language link on {item}'
 print(f'Validated {len(pages)} HTML pages, {len(entries)} sitemap URLs, internal links and private-file exclusion.')
 
-# Invitation release contract, original Git commit 2d7188d. Check built bytes, not just sources.
+# Invitation release contract, web and Android from 2d7188d, iOS query links via web. Check built bytes, not just sources.
 from hashlib import sha256
-original = {'invite/index.html': 'eba88216abe8b0a0fa0e384416f6138c16e4cfa6a924da7b719060d5a3aa8ff7', '.well-known/apple-app-site-association': 'f5dbe3a218c0ca230a77aedfbf01d76425a2dd7c6ffb414d5debccfe40fc77c7', 'apple-app-site-association': 'f5dbe3a218c0ca230a77aedfbf01d76425a2dd7c6ffb414d5debccfe40fc77c7', '.well-known/assetlinks.json': 'e04743362cb671f4b2ae8625a81e442f92d25d2a9e168c2ead39d3f2dbc242ef'}
+original = {'invite/index.html': 'eba88216abe8b0a0fa0e384416f6138c16e4cfa6a924da7b719060d5a3aa8ff7', '.well-known/apple-app-site-association': '54b8be7f8b6ecebdf7c114d07ce52e510ac7bc341e96c3dabdce0ac336da1aec', 'apple-app-site-association': '54b8be7f8b6ecebdf7c114d07ce52e510ac7bc341e96c3dabdce0ac336da1aec', '.well-known/assetlinks.json': 'e04743362cb671f4b2ae8625a81e442f92d25d2a9e168c2ead39d3f2dbc242ef'}
 for name,digest in original.items():
  assert sha256((root/name).read_bytes()).hexdigest()==digest, name
 fallback=(root/'404.html').read_text()
 assert "const m=location.pathname.match(/^\\/invite\\/([^/]+)\\/?$/i);if(m){location.replace('/invite/?code='+encodeURIComponent(m[1]))}" in fallback
 assert '/join/' not in fallback
 assert (root/'join/index.html').is_file()
-print('Original invitation page, redirect and app associations verified')
+import json
+from fnmatch import fnmatchcase
+rules = json.loads((root/'.well-known/apple-app-site-association').read_text())['applinks']['details'][0]['components']
+def opens_in_ios(link):
+    path = urlsplit(link).path
+    return next((not rule.get('exclude', False) for rule in rules if fnmatchcase(path, rule['/'])), False)
+
+assert not opens_in_ios('/invite/?code=KOWO-TEST')
+assert not opens_in_ios('/invite/index.html?code=KOWO-TEST')
+assert not opens_in_ios('/join/?code=KOWO-TEST')
+assert opens_in_ios('/invite/KOWO-TEST')
+print('Invitation page, redirect and iOS/Android associations verified')
