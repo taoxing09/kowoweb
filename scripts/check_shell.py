@@ -25,7 +25,7 @@ for name in pages:
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
         __import__('json').loads(block)
     if name in ('index.html','en/index.html'):
-        assert s.count('class="vmodule"')==4 and s.count('class="vdevice"')==2
+        assert s.count('class="vmodule"')==4 and s.count('class="mx-slide"')==4 and 'vdevice' not in s
         assert 'kowo-app-screenshot' not in s and 'kw-screen' not in s
     if name in ('pitch/kowo-pitch-deck.html','en/pitch.html'):
         assert all(f'id="slide-{i}"' in s for i in range(1,8))
