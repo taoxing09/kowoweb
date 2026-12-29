@@ -17,7 +17,7 @@ cp .well-known/apple-app-site-association .well-known/assetlinks.json "$output_d
 cp CNAME apple-app-site-association favicon.ico robots.txt sitemap.xml "$output_dir/"
 touch "$output_dir/.nojekyll"
 find . -maxdepth 1 -type f -name '*.html' -exec cp -t "$output_dir/" {} +
-find assets design-system docs en invite legal partners pitch platform resources trust trust-center \
+find assets design-system docs en invite join legal partners pitch platform resources trust trust-center \
   -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.svg' -o -name '*.jpg' \
              -o -name '*.jpeg' -o -name '*.png' -o -name '*.webp' -o -name '*.woff2' -o -name '*.woff' -o -name 'Jost-OFL.txt' \) \
   -exec cp --parents -t "$output_dir/" {} +
@@ -30,7 +30,3 @@ if [[ -n "${KOWO_NDA_ENDPOINT:-}" ]]; then
   printf 'window.KOWO_NDA_ENDPOINT = "%s";\n' "$KOWO_NDA_ENDPOINT" > "$output_dir/assets/nda-config.js"
 fi
 python3 "$source_dir/scripts/compact_public.py" "$output_dir"
-
-# Independent fallback for devices that already cached the old /invite/* association.
-mkdir -p "$output_dir/join"
-cp "$output_dir/invite/index.html" "$output_dir/join/index.html"

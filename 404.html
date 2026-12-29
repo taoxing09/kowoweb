@@ -11,15 +11,7 @@
   <title>Page introuvable — KOWO</title>
   <link rel="stylesheet" href="/assets/page.css">
   <script>
-    const invitation = location.pathname.match(/^\/invite\/([^/]+)\/?$/i);
-    if (invitation) {
-      try {
-        const code = decodeURIComponent(invitation[1]);
-        location.replace('/join/?code=' + encodeURIComponent(code));
-      } catch {
-        location.replace('/join/');
-      }
-    }
+    const m=location.pathname.match(/^\/invite\/([^/]+)\/?$/i);if(m){location.replace('/invite/?code='+encodeURIComponent(m[1]))}
   </script>
 <link rel="stylesheet" href="/assets/type.css"></head>
 <body>

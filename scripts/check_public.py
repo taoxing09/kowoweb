@@ -43,21 +43,13 @@ for item in entries:
   assert pages[q].alts==d.alts, f'Nonreciprocal language link on {item}'
 print(f'Validated {len(pages)} HTML pages, {len(entries)} sitemap URLs, internal links and private-file exclusion.')
 
-# Universal Links must not send a query-only URL to a path-only native screen.
-aasa=(root/'.well-known/apple-app-site-association').read_bytes()
-assert aasa==(root/'apple-app-site-association').read_bytes()
-components=json.loads(aasa)['applinks']['details'][0]['components']
-from fnmatch import fnmatchcase
-def routes_to_app(path):
-    for rule in components:
-        if fnmatchcase(path,rule['/']):
-            return not rule.get('exclude',False)
-    return False
-assert routes_to_app('/invite/KOWO-TEST-0000')
-assert not any(map(routes_to_app,['/invite/','/invite','/invite/index.html','/join/','/']))
-bridge=(root/'invite/index.html').read_text()
-assert bridge==(root/'join/index.html').read_text()
-assert "'kowo://invite/' + encodeURIComponent(value)" in bridge and 'kowo://invite/?' not in bridge
-assert 'button.href = deepLink(code)' in bridge and 'location.href = deepLink(entry.toUpperCase())' in bridge
-assert "location.replace('/join/?code='" in (root/'404.html').read_text()
-print('Invitation links, fallback and Apple association checked')
+# Invitation release contract, original Git commit 2d7188d. Check built bytes, not just sources.
+from hashlib import sha256
+original = {'invite/index.html': 'eba88216abe8b0a0fa0e384416f6138c16e4cfa6a924da7b719060d5a3aa8ff7', '.well-known/apple-app-site-association': 'f5dbe3a218c0ca230a77aedfbf01d76425a2dd7c6ffb414d5debccfe40fc77c7', 'apple-app-site-association': 'f5dbe3a218c0ca230a77aedfbf01d76425a2dd7c6ffb414d5debccfe40fc77c7', '.well-known/assetlinks.json': 'e04743362cb671f4b2ae8625a81e442f92d25d2a9e168c2ead39d3f2dbc242ef'}
+for name,digest in original.items():
+ assert sha256((root/name).read_bytes()).hexdigest()==digest, name
+fallback=(root/'404.html').read_text()
+assert "const m=location.pathname.match(/^\\/invite\\/([^/]+)\\/?$/i);if(m){location.replace('/invite/?code='+encodeURIComponent(m[1]))}" in fallback
+assert '/join/' not in fallback
+assert (root/'join/index.html').is_file()
+print('Original invitation page, redirect and app associations verified')
