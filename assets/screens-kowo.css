@@ -57,3 +57,30 @@
 [data-kw-story] .kw-practical-visual .kw-real-note{font-size:13px;margin:10px auto 0;color:#526c60}
 [data-kw-story] .kw-practical-visual .kw-video-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#245a47;font-size:15px;text-underline-offset:3px}
 @media(max-width:740px){[data-kw-story] .kw-practical{grid-template-columns:minmax(0,1fr)}[data-kw-story] .kw-practical-visual .kw-module-figure img{max-height:360px}[data-kw-story] .kw-practical-visual{padding:16px}}
+
+/* Final editorial polish: scoped to public marketing content. */
+.v4[data-kw-story] .kw-founder{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(24px,4vw,54px);max-width:1120px;padding:clamp(26px,3.8vw,48px) 24px}
+.v4[data-kw-story] .kw-founder h2{max-width:22ch;margin:0;font-size:clamp(28px,3vw,40px);line-height:1.16}
+.v4[data-kw-story] .kw-founder h3{margin:14px 0 0;font-size:clamp(17px,1.65vw,22px)}
+.v4[data-kw-story] .kw-founder-copy p{max-width:none;margin:0 0 16px;line-height:1.65}
+.v4[data-kw-story] .kw-founder-copy p:last-child{margin-bottom:0}
+.v4[data-kw-story] #investors{padding-block:clamp(26px,3.6vw,48px)}
+.v4[data-kw-story] #vision.kw-vision-story{margin-bottom:0}
+.v4[data-kw-story] .kw-video-transcript{margin-top:8px;font-size:14px;color:#36584a}
+.v4[data-kw-story] .kw-video-transcript summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 0;line-height:1.35;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.v4[data-kw-story] .kw-video-transcript p{margin:0 0 8px;line-height:1.6;font-size:14px}
+.v4 .kw-country-copy h2{margin-top:26px;margin-bottom:8px;font-size:clamp(23px,3vw,30px)}
+.v4 .kw-country-copy p{max-width:70ch;margin:0 0 14px}
+@media(min-width:900px){
+ .v4[data-kw-story] :is(.kw-founder-copy>p,#vision>p,#coverage>p,#investors>p,#infrastructure>p),.v4 .kw-country-copy>p,[data-kw-editorial-polish] :is(p.page-lead,p.section-copy){text-align:justify;hyphens:auto;overflow-wrap:break-word}
+}
+@media(max-width:740px){
+ .v4[data-kw-story] .kw-founder{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 20px}
+ .v4[data-kw-story] .kw-founder h2{max-width:none}
+ .v4[data-kw-story] #coverage{padding-block:36px}
+ .v4[data-kw-story] #infrastructure{padding-bottom:30px}
+ .v4[data-kw-story] #investors{padding-block:28px}
+}
+@media(min-width:900px){
+ .v4[data-kw-story] .kw-founder-copy p{font-size:clamp(17px,1.35vw,19px);line-height:1.62}
+}
