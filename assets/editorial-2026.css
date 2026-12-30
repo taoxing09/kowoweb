@@ -24,3 +24,14 @@
 .v4 #walkthrough .kw-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;line-height:1.45;font-weight:500;margin:14px 0 0;color:#176447}
 .kw-live span{width:8px;height:8px;flex-shrink:0;border-radius:50%;background:#237a55}
 .kw-live a{color:inherit;text-underline-offset:3px}
+
+/* Marketing pages only: preserve the dark hero contrast and reduce decorative paint work on touch screens. */
+.v4 #walkthrough.mx-hero .kw-live{color:#c2f6df}
+.v4 #walkthrough.mx-hero .kw-live span{background:#9bf7d1}
+.kw-founder h3{margin:18px 0 8px;font-size:clamp(18px,2.4vw,25px);line-height:1.3}
+@media (max-width:850px) {
+  .v4 #walkthrough.mx-hero .mx-phone,.v4 #walkthrough.mx-hero .mx-light{animation:none!important}
+  .v4 .vduo>div{backdrop-filter:none;-webkit-backdrop-filter:none;background:#ffffff30}
+  .v4 .kw-enter .vmodule{animation-duration:.2s}
+  .v4 #walkthrough .kw-live a{overflow-wrap:anywhere;min-height:44px;display:inline-flex;align-items:center}
+}
