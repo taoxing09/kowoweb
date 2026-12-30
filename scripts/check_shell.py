@@ -44,7 +44,7 @@ for name in ('index.html','en/index.html','produit.html','en/product.html'):
     s=(r/name).read_text()
     stories=re.findall('aria-controls="(case-[0-9]+)"',s)
     assert len(set(stories))==7 and all(s.count(f'id="{x}"')==1 for x in stories),name
-    assert s.count('class="case-art"')==7 and 'motion-app.js?v=10' in s,name
+    assert s.count('class="case-art"')==7 and 'motion-app.js?v=12' in s,name
 for name in ('index.html','en/index.html','pitch/kowo-pitch-deck.html','en/pitch.html'):
     assert not re.search('née au Bénin|born in Benin',(r/name).read_text(),re.I),name
 assert (r/'assets/weave.svg').is_file()
@@ -55,3 +55,11 @@ for name in ('ressources.html','en/resources.html'):
 for name in ('partenaires.html','en/partners.html','pitch/kowo-pitch-deck.html','en/pitch.html'):
     text=(r/name).read_text()
     assert ('showSlide(' if 'pitch' in name else 'form.hidden=false') in text,name
+
+for name in ('index.html','en/index.html'):
+    home=(r/name).read_text()
+    assert home.index('id="infrastructure"') < home.index('id="approche"')
+    assert 'href="#infrastructure"' in home and 'id="coverage"' in home
+    coverage=home.split('id="coverage"',1)[1].split('</section>',1)[0]
+    assert 'YandaTech' in coverage and 'KOWO SARL' in coverage
+    assert all(f'class="flag {cc}"' in coverage for cc in ('ci','sn','bj','fr'))
