@@ -46,6 +46,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
+      # Allow the uploaded artifact to become visible to the Pages API.
+      - name: Wait for artifact metadata
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
