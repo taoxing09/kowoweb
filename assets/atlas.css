@@ -1,0 +1,62 @@
+.v4 #zone-title{max-width:28ch;margin-bottom:16px}
+.v4 #coverage>p{max-width:85ch}
+.kw-coverage{margin:30px 0 0;display:grid;grid-template-columns:54% 46%;align-items:center;background:linear-gradient(125deg,#fff9,#fff);border-radius:34px;box-shadow:0 16px 48px -26px #12382c4a,inset 0 0 0 1px #fff}
+.geo{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at 38% 70%,#105346,#042921 68%);aspect-ratio:10/9;width:100%}
+.geo img,.geo>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.geo img{mask-image:radial-gradient(ellipse at 50% 50%,black 58%,#0007 90%);-webkit-mask-image:radial-gradient(ellipse at 50% 50%,black 58%,#0007 90%)}
+.geo .ocean{position:absolute;top:40%;left:10%;color:#9ed8c8;font-size:clamp(10px,1vw,14px);text-transform:uppercase;letter-spacing:.18em;text-align:center}
+.kw-coverage button{cursor:pointer;font:inherit;font-weight:700;touch-action:manipulation}
+.kw-coverage button:focus-visible{outline:3px solid #168462;outline-offset:3px}
+.geo .pin,.geo i{position:absolute;transform:translate(-50%,-50%)}
+.geo .pin{z-index:2;min-height:44px;background:transparent;color:#fff;white-space:nowrap;padding:0 13px;border:0;font-size:clamp(13px,1.3vw,17px)}
+.geo .pin:before{content:"";position:absolute;inset:4px 0;background:#073529f5;border:1px solid #b5ffe078;border-radius:50px;z-index:-1;box-shadow:0 4px 14px #00211d55}
+.geo .pin:focus-visible{outline-color:#fed777;border-radius:40px}
+.geo .pin[aria-pressed=true]:before{background:#ffdf89;border-color:#fff1b7}
+.geo .pin[aria-pressed=true]{color:#102f25}
+.geo i{width:13px;height:13px;border:3px solid #0b493a;background:#e4ffec;border-radius:50%;box-shadow:0 0 0 2px #b4ffeab3;pointer-events:none}
+.geo i.active{background:#ffe58b;box-shadow:0 0 0 3px #ffe58b,0 0 18px 5px #ffe58baa}
+.geo .pin:after{content:"";position:absolute;inset:0}
+.places{padding:clamp(22px,3vw,46px)}
+.places-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.places-list button{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:12px 14px;min-height:50px;font-size:17px;border-radius:16px;background:#eff7f3;border:1px solid #11433518;color:#133a31}
+.places-list button[aria-pressed=true]{background:#0d4537;color:#fff;box-shadow:0 5px 16px #042c241a}
+.places .flag{width:27px;height:18px;border-radius:3px}
+.local-examples{margin-top:28px;border-top:1px solid #12493624;padding-top:24px}
+.kw-coverage.ready .local-examples{display:grid;grid-template-columns:minmax(0,1fr)}
+.kw-coverage.ready .local-story{grid-area:1/1}
+.kw-coverage.ready .local-story[hidden]{display:block;visibility:hidden;pointer-events:none}
+.local-story>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.v4 .local-story h3{margin:0;font-size:clamp(23px,2.4vw,36px)}
+.local-story span{color:#0e6046;background:#dbf8e9;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:30px;font-weight:700;font-size:15px}
+.local-story span:before{content:"";background:#14795b;border-radius:50%;width:7px;height:7px}
+.v4 .local-story p{margin:16px 0 6px;font-size:clamp(17px,1.45vw,20px)}
+.v4 .local-story .vlink{font-size:17px;min-height:44px}
+.v4 #coverage .who{margin:38px 0 20px}
+@media(max-width:950px){
+ .kw-coverage{grid-template-columns:1fr;max-width:610px;margin-inline:auto;border-radius:26px}
+ .geo{border-radius:25px}
+ .places{padding:20px}
+}
+@media(max-width:510px){
+ .places{padding:16px}
+ .places-list{gap:7px}
+ .places-list button{font-size:15px;padding:8px;gap:7px;border-radius:13px}
+ .places .flag{width:21px;height:14px}
+ .local-examples{margin-top:18px;padding-top:18px}
+ .geo .pin{padding:0 9px}
+ .geo .pin:before{inset:6px 0}
+ .geo i{width:10px;height:10px;border-width:2px}
+}
+@media(max-width:370px){.places-list button{font-size:14px;gap:5px;padding:5px}.places{padding:12px}.geo .pin{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .kw-coverage.in-view .active:after{content:"";position:absolute;inset:-10px;border:2px solid #ffe088;border-radius:100%;animation:kw-ring 1.65s ease-out 2}
+ @keyframes kw-ring{to{transform:scale(2);opacity:0}}
+ .kw-coverage.ready .local-story:not([hidden]){animation:kw-place .28s ease-out}
+ @keyframes kw-place{from{opacity:.55;transform:translateY(5px)}}
+ .places-list button{transition:background-color .2s,color .2s}
+}
+.geo i{pointer-events:auto;cursor:pointer}
+.geo i:before{content:"";position:absolute;inset:-10px}
+.geo i:after{pointer-events:none}
+@media(max-width:370px){.places-list button{font-size:13.5px}}
+.v4 #usages article[id]{scroll-margin-top:100px}
