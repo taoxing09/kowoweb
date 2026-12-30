@@ -22,6 +22,9 @@ find assets design-system docs en invite join legal partners pitch platform reso
              -o -name '*.jpeg' -o -name '*.png' -o -name '*.webp' -o -name '*.woff2' -o -name '*.woff' -o -name 'Jost-OFL.txt' \) \
   -exec cp --parents -t "$output_dir/" {} +
 
+# Public marketing video only; keep all private-file exclusions unchanged.
+cp assets/screens/KOWO-presentation.mp4 "$output_dir/assets/screens/KOWO-presentation.mp4"
+
 if [[ -n "${KOWO_NDA_ENDPOINT:-}" ]]; then
   if [[ ! "$KOWO_NDA_ENDPOINT" =~ ^https://[a-z0-9-]+\.supabase\.co/functions/v1/kowo-nda$ ]]; then
     printf 'URL de fonction NDA invalide.\n' >&2
