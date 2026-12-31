@@ -50,3 +50,9 @@
 .v4[data-bridge-page] .br-cta a{background:#b4f2d7;color:#103c2d;padding:15px 20px;border-radius:24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
 @media(max-width:900px){.v4[data-bridge-page] .br-hero{grid-template-columns:1fr;gap:28px}.v4[data-bridge-page] .br-tagline{max-width:26ch}.br-visual{max-width:650px;width:100%}.v4[data-bridge-page] .br-case{grid-column:span 3}.v4[data-bridge-page] .br-case:last-child{grid-column:span 6}.v4[data-bridge-page] .br-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.v4[data-bridge-page] .br-hero{padding-top:32px}.v4[data-bridge-page] .br-cases,.v4[data-bridge-page] .br-partner-split,.v4[data-bridge-page] .br-cta{grid-template-columns:1fr}.v4[data-bridge-page] .br-case,.v4[data-bridge-page] .br-case.br-feature,.v4[data-bridge-page] .br-case:last-child{grid-column:auto}.v4[data-bridge-page] .br-steps{grid-template-columns:1fr}.br-rail{grid-template-columns:1fr;gap:5px;margin-top:17px}.br-node{min-height:60px;padding:10px}.br-arrow{transform:rotate(90deg);height:23px}.br-photo span{font-size:13px;padding:9px}.br-visual .br-visual-head{align-items:flex-start;flex-direction:column;gap:5px}.v4[data-bridge-page] .br-actions{gap:4px 16px}.v4[data-bridge-page] .br-cta a{justify-self:start}}
+
+/* Isolate the five Bridge cases from the shared last-card showcase style. */
+.v4[data-bridge-page] #usages .br-case:last-child{grid-column:span 2;background:#fff;color:#103e2e;box-shadow:none}
+.v4[data-bridge-page] #usages .br-case:last-child p{color:#43594f}
+@media(max-width:900px){.v4[data-bridge-page] #usages .br-case:last-child{grid-column:span 6}}
+@media(max-width:580px){.v4[data-bridge-page] #usages .br-case:last-child{grid-column:auto}}
