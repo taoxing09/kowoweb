@@ -1,0 +1,72 @@
+name: Bridge responsive QA (isolated branch)
+on:
+  push:
+    branches: ['qa/bridge-responsive-20261231']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify unchanged public-site safeguards
+        env:
+          KOWO_NDA_ENDPOINT: ${{ vars.KOWO_NDA_ENDPOINT }}
+        run: |
+          bash build-public.sh
+          python3 scripts/check_public.py _site
+          python3 scripts/check_shell.py _site
+          node --test supabase/functions/kowo-nda/core.test.mjs
+      - name: Install WebKit test browser
+        run: |
+          npm install --prefix /tmp/kowo-webkit-qa --no-save playwright
+          /tmp/kowo-webkit-qa/node_modules/.bin/playwright install --with-deps webkit
+      - name: Render and exercise Bridge in iPhone-size WebKit
+        run: |
+          python3 -m http.server 8765 --directory _site > /tmp/kowo-qa-http.log 2>&1 &
+          mkdir -p /tmp/kowo-qa-screenshots
+          cat >/tmp/kowo-webkit-qa/check.cjs <<'EOF'
+          const {webkit, devices} = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await webkit.launch();
+            try {
+              for (const [label, viewport] of [['compact',{width:320,height:568}],['iPhone-SE',{width:375,height:667}],['iPhone-13',{width:390,height:844}],['iPhone-large',{width:430,height:932}],['tablet',{width:768,height:1024}],['desktop',{width:1280,height:850}]]) {
+                for (const [lang, path] of [['FR','/bridge.html'],['EN','/en/bridge.html']]) {
+                  const context = await browser.newContext({...devices['iPhone 13'], viewport, screen:viewport, deviceScaleFactor:1});
+                  const page = await context.newPage();
+                  const errors=[];
+                  page.on('pageerror', e => errors.push(e.message));
+                  const response=await page.goto('http://127.0.0.1:8765'+path,{waitUntil:'networkidle'});
+                  assert.equal(response.status(),200);
+                  await page.evaluate(()=>document.fonts.ready);
+                  const result = await page.evaluate(() => {
+                    const rail=document.querySelector('.br-rail'), visual=document.querySelector('.br-visual'), hero=document.querySelector('.br-hero');
+                    const nodes=[...rail.querySelectorAll('.br-node')].map(e=>{const r=e.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),overflow:e.scrollWidth>e.clientWidth+1}});
+                    return {width:innerWidth, scroll:document.documentElement.scrollWidth, railColumns:getComputedStyle(rail).gridTemplateColumns, nodes, visualTop:Math.round(visual.getBoundingClientRect().top), heroWidth:Math.round(hero.getBoundingClientRect().width), photos:[...visual.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0), status:document.querySelector('.br-label').textContent};
+                  });
+                  console.log(JSON.stringify({label,lang,...result,errors}));
+                  assert.ok(result.scroll<=result.width+1, 'Horizontal overflow');
+                  assert.ok(result.photos,'Missing hero images');
+                  assert.ok(result.nodes.every(n=>!n.overflow),'Rail overflow');
+                  assert.ok(errors.length===0,'Page JS error: '+errors.join(';'));
+                  if (viewport.width>=360&&viewport.width<=580) assert.ok(result.nodes.every(n=>n.y===result.nodes[0].y),'Expected horizontal rail');
+                  if (viewport.width===320) assert.ok(result.nodes[1].y>result.nodes[0].y,'Expected vertical rail');
+                  if(label==='iPhone-13'||label==='compact'){
+                    await page.screenshot({path:'/tmp/kowo-qa-screenshots/'+label+'-'+lang+'.png',fullPage:true});
+                  }
+                  await context.close();
+                }
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node /tmp/kowo-webkit-qa/check.cjs
+      - name: Keep public-page QA captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-webkit-qa
+          path: /tmp/kowo-qa-screenshots
+          retention-days: 3
