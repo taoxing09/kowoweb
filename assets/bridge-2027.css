@@ -56,3 +56,27 @@
 .v4[data-bridge-page] #usages .br-case:last-child p{color:#43594f}
 @media(max-width:900px){.v4[data-bridge-page] #usages .br-case:last-child{grid-column:span 6}}
 @media(max-width:580px){.v4[data-bridge-page] #usages .br-case:last-child{grid-column:auto}}
+
+/* Mobile-first hero and compact, readable transfer rail; no shared styles changed. */
+@media(max-width:580px){
+  .v4[data-bridge-page] .br-hero{padding-top:22px;gap:20px}
+  .v4[data-bridge-page] .br-hero h1{font-size:clamp(34px,10.6vw,42px);line-height:1.04;margin:12px 0 9px}
+  .v4[data-bridge-page] .br-tagline{font-size:clamp(23px,6.2vw,28px);line-height:1.15;margin-bottom:12px}
+  .v4[data-bridge-page] .br-hero>div>p:not(.br-tagline):not(.br-status){font-size:17px;line-height:1.5;margin:0}
+  .v4[data-bridge-page] .br-label{font-size:11px;padding:6px 9px;letter-spacing:.025em;max-width:100%}
+  .v4[data-bridge-page] .br-actions{margin-top:16px;gap:2px 12px}
+  .v4[data-bridge-page] .br-status{font-size:13px;line-height:1.45;margin-top:8px;margin-bottom:0}
+  .br-visual{padding:16px;border-radius:22px}
+  .br-photo-grid{gap:7px}
+  .br-photo span{font-size:12px;padding:8px}
+  .br-visual .br-visual-head{margin-bottom:12px}
+  .v4[data-bridge-page] .br-visual figcaption{margin-top:12px}
+}
+/* Preserve a vertical rail on very narrow screens and at large text zoom. */
+@media(min-width:360px) and (max-width:580px){
+  .br-rail{grid-template-columns:minmax(0,1fr) 12px minmax(0,1.3fr) 12px minmax(0,1fr);gap:3px;align-items:stretch;margin-top:13px}
+  .br-node{min-height:78px;padding:8px 4px;border-radius:10px;overflow-wrap:anywhere}
+  .br-node b{font-size:clamp(13px,3.8vw,16px)}
+  .br-node span{font-size:11px;margin-top:4px}
+  .br-arrow{transform:none;height:auto;align-self:center;font-size:15px}
+}
